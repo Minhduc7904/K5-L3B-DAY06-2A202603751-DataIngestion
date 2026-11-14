@@ -1,0 +1,93 @@
+{
+  "run_at_utc": "2026-11-14T07:14:49+00:00",
+  "python": "3.12.6",
+  "corpus": {
+    "pages": 137,
+    "raw_chars": 439551,
+    "normalized_chars": 427514,
+    "documents": [
+      "bizethics",
+      "bizlaw",
+      "phil"
+    ],
+    "issues": []
+  },
+  "embedding": {
+    "provider": "local (Sentence Transformers)",
+    "model": "BAAI/bge-base-en-v1.5",
+    "dimensions": 768,
+    "device": "cpu",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0",
+    "max_seq_length": 512,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "document_prefix": "",
+    "normalized": true,
+    "cost_usd": 0.0,
+    "texts_embedded": 1400,
+    "chars_embedded": 918839,
+    "seconds": 216.25
+  },
+  "database": {
+    "postgresql": "16.16 (Debian 16.16-1.pgdg12+1)",
+    "pgvector": "0.8.7",
+    "driver": "psycopg 3.3.8",
+    "search": "exact (sequential scan, cosine distance <=>), no ANN index"
+  },
+  "strategies": {
+    "A": {
+      "params": {
+        "size": 700,
+        "overlap": 70
+      },
+      "chunks": 737,
+      "mean_chars": 637,
+      "median_chars": 700,
+      "p10": 386,
+      "p90": 700,
+      "min": 73,
+      "max": 700,
+      "total_chars": 469514,
+      "upserted": 737,
+      "deleted_obsolete": 0,
+      "embed_s": 102.94,
+      "store_s": 0.61
+    },
+    "B": {
+      "params": {
+        "max_size": 1000
+      },
+      "chunks": 663,
+      "mean_chars": 678,
+      "median_chars": 731,
+      "p10": 289,
+      "p90": 988,
+      "min": 63,
+      "max": 1085,
+      "total_chars": 449325,
+      "upserted": 663,
+      "deleted_obsolete": 0,
+      "embed_s": 113.32,
+      "store_s": 0.74
+    }
+  },
+  "strategy_C": "reuses B's rows; only adds a metadata filter at search time",
+  "store_counts": {
+    "A": {
+      "rows": 737,
+      "distinct_chunk_ids": 737,
+      "documents": 3
+    },
+    "B": {
+      "rows": 663,
+      "distinct_chunk_ids": 663,
+      "documents": 3
+    }
+  },
+  "phases": {
+    "read_and_normalize_s": 2.64,
+    "chunking_s": 0.02
+  },
+  "total_s": 233.43,
+  "cost_note": "Local model: no API cost (cost_usd=0); the cost is CPU time (see embed_s per strategy)."
+}

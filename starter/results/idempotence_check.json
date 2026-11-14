@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-11-14T07:14:49+00:00",
+  "method": "snapshot -> full re-ingest (upsert on stable chunk_id) -> snapshot -> compare",
+  "before": {
+    "rows": 1400,
+    "distinct_strategy_chunk_id": 1400,
+    "per_strategy": {
+      "A": 737,
+      "B": 663
+    },
+    "sha256_of_ids_and_content_hashes": "2fd341b2379b9a0d668cf154143121301aa15a101a1797baf183e3c2677829f5"
+  },
+  "after": {
+    "rows": 1400,
+    "distinct_strategy_chunk_id": 1400,
+    "per_strategy": {
+      "A": 737,
+      "B": 663
+    },
+    "sha256_of_ids_and_content_hashes": "2fd341b2379b9a0d668cf154143121301aa15a101a1797baf183e3c2677829f5"
+  },
+  "reingest_report": {
+    "A": {
+      "chunks": 737,
+      "upserted": 737,
+      "deleted_obsolete": 0
+    },
+    "B": {
+      "chunks": 663,
+      "upserted": 663,
+      "deleted_obsolete": 0
+    }
+  },
+  "no_duplicates": true,
+  "identical_to_before": true
+}

@@ -1,0 +1,1031 @@
+{
+  "split": "test",
+  "run_at_utc": "2026-11-14T04:58:40+00:00",
+  "questions": 5,
+  "top_k": 3,
+  "configs": {
+    "A": [
+      "A",
+      false
+    ],
+    "B": [
+      "B",
+      false
+    ],
+    "C": [
+      "B",
+      true
+    ]
+  },
+  "embedding": {
+    "provider": "local (Sentence Transformers)",
+    "model": "BAAI/bge-base-en-v1.5",
+    "dimensions": 768,
+    "device": "cpu",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0",
+    "max_seq_length": 512,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "document_prefix": "",
+    "normalized": true,
+    "cost_usd": 0.0,
+    "texts_embedded": 5,
+    "chars_embedded": 970,
+    "seconds": 0.43
+  },
+  "database": {
+    "postgresql": "16.16 (Debian 16.16-1.pgdg12+1)",
+    "pgvector": "0.8.7",
+    "driver": "psycopg 3.3.8",
+    "search": "exact (sequential scan, cosine distance <=>), no ANN index"
+  },
+  "store_counts": {
+    "A": {
+      "rows": 737,
+      "distinct_chunk_ids": 737,
+      "documents": 3
+    },
+    "B": {
+      "rows": 663,
+      "distinct_chunk_ids": 663,
+      "documents": 3
+    }
+  },
+  "seconds": 1.08,
+  "summary": {
+    "A": {
+      "test": {
+        "all": {
+          "n": 5,
+          "hit_at_1": 0.6,
+          "hit_at_1_count": 3,
+          "hit_at_3": 0.6,
+          "hit_at_3_count": 3,
+          "page_hit_at_1": 0.6,
+          "page_hit_at_3": 0.8
+        },
+        "filter_questions": {
+          "n": 2,
+          "hit_at_1": 0.5,
+          "hit_at_1_count": 1,
+          "hit_at_3": 0.5,
+          "hit_at_3_count": 1,
+          "page_hit_at_1": 0.5,
+          "page_hit_at_3": 0.5
+        }
+      }
+    },
+    "B": {
+      "test": {
+        "all": {
+          "n": 5,
+          "hit_at_1": 0.4,
+          "hit_at_1_count": 2,
+          "hit_at_3": 0.6,
+          "hit_at_3_count": 3,
+          "page_hit_at_1": 0.6,
+          "page_hit_at_3": 0.8
+        },
+        "filter_questions": {
+          "n": 2,
+          "hit_at_1": 0.5,
+          "hit_at_1_count": 1,
+          "hit_at_3": 0.5,
+          "hit_at_3_count": 1,
+          "page_hit_at_1": 0.5,
+          "page_hit_at_3": 0.5
+        }
+      }
+    },
+    "C": {
+      "test": {
+        "all": {
+          "n": 5,
+          "hit_at_1": 0.4,
+          "hit_at_1_count": 2,
+          "hit_at_3": 0.6,
+          "hit_at_3_count": 3,
+          "page_hit_at_1": 0.6,
+          "page_hit_at_3": 0.8,
+          "all_top3_inside_filter_scope": true
+        },
+        "filter_questions": {
+          "n": 2,
+          "hit_at_1": 0.5,
+          "hit_at_1_count": 1,
+          "hit_at_3": 0.5,
+          "hit_at_3_count": 1,
+          "page_hit_at_1": 0.5,
+          "page_hit_at_3": 0.5,
+          "all_top3_inside_filter_scope": true
+        }
+      }
+    }
+  },
+  "traces": [
+    {
+      "question_id": "t01",
+      "split": "test",
+      "type": "paraphrase",
+      "strategy": "A",
+      "question": "If a person injured by a defective product is found partly responsible but may still collect damages, how is the amount they can recover determined?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 74,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizlaw:p0074:03",
+          "document_id": "bizlaw",
+          "page": 74,
+          "chapter": 6,
+          "section": null,
+          "score": 0.7759,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "ed by the product, but the plaintiff might still receive damages (CCBC Legal Studies, n.d.). The amount of negligence on behalf of each part (plaintiff and defendant) is compared to determine the damages to which the plaintiff is entitled (Baime, 2018). If a plaintiff is found to be 30% responsible, and the defendant 70% responsible, then the plaintiff would be entitled to 70% of the damages suffered. Conclusion In some cases, a plaintiff suffers harm, but fault is not easily determined, or fault is not the issue. A defendant can exercise reasonable care while the nature of the activity lends itself to risk of harm. Products could have obvious or hidden defects that cause harm to another. Wh"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizlaw:p0074:00",
+          "document_id": "bizlaw",
+          "page": 74,
+          "chapter": 6,
+          "section": null,
+          "score": 0.7256,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Defenses There are defenses to product liability claims. In some cases, the plaintiff’s own behaviors contribute to his or her injuries, based on his or her own negligence. This situation is known as contributory negligence. Contributory negligence, when determined by the court, prevents any recovery of damages by the plaintiff (Baime, 2018). So, if the court finds contributory negligence, the plaintiff is unable to recover any damages for the injury. Two forms of contributory negligence are assumption of risk and misuse. Assumption of risk is one defense. In some cases, the defendant can argue that the user assumed the risk of using the product if he or she used the product while knowing th"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizlaw:p0073:01",
+          "document_id": "bizlaw",
+          "page": 73,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6933,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "sa loquitor does not establish proof of negligence, but it does allow the jury to infer what is not explicitly available pertaining to negligent acts or omissions on the part of the defendant (Baime, 2018). Negligence can occur when products are created because defects can harm consumers. Think about the potential harm that would occur if brake manufacturers were negligent. This negligence would cause brakes to have flaws, which would prevent them from doing their job of stopping cars. If a car does not stop, people will likely be injured. The manufacturing defect would result in a product liability lawsuit, based on legal responsibility for the harmful consequences proximately caused by the"
+        }
+      ]
+    },
+    {
+      "question_id": "t01",
+      "split": "test",
+      "type": "paraphrase",
+      "strategy": "B",
+      "question": "If a person injured by a defective product is found partly responsible but may still collect damages, how is the amount they can recover determined?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 74,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0074:03",
+          "document_id": "bizlaw",
+          "page": 74,
+          "chapter": 6,
+          "section": "Conclusion",
+          "score": 0.7343,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Conclusion\nIn some cases, a plaintiff suffers harm, but fault is not easily determined, or fault is not the issue. A defendant can exercise reasonable care while the nature of the activity lends itself to risk of harm. Products could have obvious or hidden defects that cause harm to another. When defects occur, the plaintiff has the ability to file a civil suit against the entity that is responsible for the harm-causing defect. The plaintiff might also share some"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0074:00",
+          "document_id": "bizlaw",
+          "page": 74,
+          "chapter": 6,
+          "section": "Defenses",
+          "score": 0.7203,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Defenses\nThere are defenses to product liability claims. In some cases, the plaintiff’s own behaviors contribute to his or her injuries, based on his or her own negligence. This situation is known as contributory negligence. Contributory negligence, when determined by the court, prevents any recovery of damages by the plaintiff (Baime, 2018). So, if the court finds contributory negligence, the plaintiff is unable to recover any damages for the injury. Two forms of contributory negligence are assumption of risk and misuse."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0072:03",
+          "document_id": "bizlaw",
+          "page": 72,
+          "chapter": 6,
+          "section": "Product Liability",
+          "score": 0.6952,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Product Liability\nIndividuals are not always the defendants involved in civil suits. Manufacturers, wholesalers, distributors, and retailers can also be named in torts that pertain to products and qualify as strict liability (CCBC Legal Studies, n.d.). Some products contain flaws that were not intentionally created; such flaws may not be discovered until an individual suffers harm as a result of using them.\nIt is not always possible to conclusively prove that an act or omission was responsible for the harm (Baime,"
+        }
+      ]
+    },
+    {
+      "question_id": "t01",
+      "split": "test",
+      "type": "paraphrase",
+      "strategy": "C",
+      "question": "If a person injured by a defective product is found partly responsible but may still collect damages, how is the amount they can recover determined?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 74,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0074:03",
+          "document_id": "bizlaw",
+          "page": 74,
+          "chapter": 6,
+          "section": "Conclusion",
+          "score": 0.7343,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Conclusion\nIn some cases, a plaintiff suffers harm, but fault is not easily determined, or fault is not the issue. A defendant can exercise reasonable care while the nature of the activity lends itself to risk of harm. Products could have obvious or hidden defects that cause harm to another. When defects occur, the plaintiff has the ability to file a civil suit against the entity that is responsible for the harm-causing defect. The plaintiff might also share some"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0074:00",
+          "document_id": "bizlaw",
+          "page": 74,
+          "chapter": 6,
+          "section": "Defenses",
+          "score": 0.7203,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Defenses\nThere are defenses to product liability claims. In some cases, the plaintiff’s own behaviors contribute to his or her injuries, based on his or her own negligence. This situation is known as contributory negligence. Contributory negligence, when determined by the court, prevents any recovery of damages by the plaintiff (Baime, 2018). So, if the court finds contributory negligence, the plaintiff is unable to recover any damages for the injury. Two forms of contributory negligence are assumption of risk and misuse."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0072:03",
+          "document_id": "bizlaw",
+          "page": 72,
+          "chapter": 6,
+          "section": "Product Liability",
+          "score": 0.6952,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Product Liability\nIndividuals are not always the defendants involved in civil suits. Manufacturers, wholesalers, distributors, and retailers can also be named in torts that pertain to products and qualify as strict liability (CCBC Legal Studies, n.d.). Some products contain flaws that were not intentionally created; such flaws may not be discovered until an individual suffers harm as a result of using them.\nIt is not always possible to conclusively prove that an act or omission was responsible for the harm (Baime,"
+        }
+      ]
+    },
+    {
+      "question_id": "t02",
+      "split": "test",
+      "type": "direct",
+      "strategy": "A",
+      "question": "How much advance notice must employers give before closing a plant or laying off workers, and how large must the employer be?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 102,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": false,
+      "page_hit_at_3": false,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0157:01",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6874,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "s to take action. The Worker Adjustment and Retraining Notification (WARN) Act of 1989 has now been in effect for almost three decades, protecting workers and their families (as well as their communities) by mandating that employers provide sixty days’ advance notice of mass layoffs and plant closings (Figure 6.2). This law was enacted precisely because companies were not behaving ethically. Figure 6.2 The WARN law mandates advance notice of mass layoffs to workers so that they can adequately prepare for such an event. (attribution: Copyright Rice University, OpenStax, under CC BY NC-SA 4.0 license) A report by the Cornell University Institute of Labor Relations indicated that, prior to pass"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0157:02",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6486,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": " University Institute of Labor Relations indicated that, prior to passage of WARN, only 20 percent of displaced workers received written advance notice, and those who did received very short notice, usually a few days. Only 7 percent had two months’ notice of their impending displacement.4 Employers typically preferred to get as many days of work as possible from their workforces before a mass layoff or closing, figuring that workers might reduce productivity or look for other jobs sooner if the company were transparent and open about its situation. In other words, when companies put their own interests and needs ahead of the workforce, we can hardly call that ethical leadership. Other manag"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizethics:p0157:00",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": null,
+          "score": 0.5991,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "it.” To workers, euphemisms such as “right sizing” to describe layoffs and job loss only sounds like corporate doublespeak designed to help managers justify, and thereby feel better (and minimize guilt), about their (or the company’s) decisions. An ethical company will give workers advance notice, a severance package, and assistance with the employment search, without being forced to do so by law. Proactive rather than reactive behavior is the ethical and just thing to do. Historically, however, a significant number of companies and managers failed to demonstrate ethical leadership in downsizing, eventually leading Congress to take action. The Worker Adjustment and Retraining Notification (W"
+        }
+      ]
+    },
+    {
+      "question_id": "t02",
+      "split": "test",
+      "type": "direct",
+      "strategy": "B",
+      "question": "How much advance notice must employers give before closing a plant or laying off workers, and how large must the employer be?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 102,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": false,
+      "page_hit_at_3": false,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0157:02",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": "Ethical Decision-Making and Leadership in the Workplace",
+          "score": 0.6333,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Ethical Decision-Making and Leadership in the Workplace\nA report by the Cornell University Institute of Labor Relations indicated that, prior to passage of WARN, only 20 percent of displaced workers received written advance notice, and those who did received very short notice, usually a few days. Only 7 percent had two months’ notice of their impending displacement.4 Employers typically preferred to get as many days of work as possible from their workforces before a mass layoff or closing, figuring that workers might reduce productivity or look for other jobs sooner if the company were transparent and open about its situation. In other words, when companies put their own interests and needs ahead of the workforce, we can hardly call that ethical leadership."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0157:01",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": "Ethical Decision-Making and Leadership in the Workplace",
+          "score": 0.6191,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Ethical Decision-Making and Leadership in the Workplace\nHistorically, however, a significant number of companies and managers failed to demonstrate ethical leadership in downsizing, eventually leading Congress to take action. The Worker Adjustment and Retraining Notification (WARN) Act of 1989 has now been in effect for almost three decades, protecting workers and their families (as well as their communities) by mandating that employers provide sixty days’ advance notice of mass layoffs and plant closings (Figure 6.2). This law was enacted precisely because companies were not behaving ethically.\nFigure 6.2 The WARN law mandates advance notice of mass layoffs to workers so that they can adequately prepare for such an event. (attribution: Copyright Rice University, OpenStax, under CC BY NC-SA 4.0 license)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0098:02",
+          "document_id": "bizlaw",
+          "page": 98,
+          "chapter": 9,
+          "section": "Health and Safety",
+          "score": 0.5975,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Health and Safety\nIn addition, employers are required to inform employees of their health and safety rights by posting appropriate notices in the workplace."
+        }
+      ]
+    },
+    {
+      "question_id": "t02",
+      "split": "test",
+      "type": "direct",
+      "strategy": "C",
+      "question": "How much advance notice must employers give before closing a plant or laying off workers, and how large must the employer be?",
+      "filter_applied": {
+        "document_id": "bizlaw"
+      },
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 102,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": false,
+      "page_hit_at_3": false,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0098:02",
+          "document_id": "bizlaw",
+          "page": 98,
+          "chapter": 9,
+          "section": "Health and Safety",
+          "score": 0.5975,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Health and Safety\nIn addition, employers are required to inform employees of their health and safety rights by posting appropriate notices in the workplace."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0103:03",
+          "document_id": "bizlaw",
+          "page": 103,
+          "chapter": 9,
+          "section": "Collective Bargaining",
+          "score": 0.5636,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Collective Bargaining\nCollective bargaining involves the union and the employer negotiating contract terms. The outcome is known as a collective bargaining agreement. The types of terms that are usually negotiated are wages and salaries, hours, and the terms and conditions of employment. If union members dispute working conditions, unfair labor practices, or economic benefits, they have the right to participate in a cessation of work activities, known as a strike. There is a mandatory cooling off period of sixty days before a strike can commence. Some collective bargaining agreements include no-strike clauses. Although strikes are permitted according to the NLRA, some strikes are illegal:"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0100:03",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": "Ending Employment",
+          "score": 0.5552,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Ending Employment\nThere are also several regulations that cover workers who are terminated or who lose their employment. These are summarized in the following table."
+        }
+      ]
+    },
+    {
+      "question_id": "t03",
+      "split": "test",
+      "type": "paraphrase",
+      "strategy": "A",
+      "question": "In the virtue-ethics account of character, how does a person's upbringing shape their tendencies relative to the ideal middle state?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 299,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": false,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:phil:p0298:05",
+          "document_id": "phil",
+          "page": 298,
+          "chapter": 9,
+          "section": null,
+          "score": 0.7418,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "development to cultivate virtues is the pursuit of excellence. Someone with a virtuous character is consistent, firm, self-controlled, and well-off. Aristotle characterized the virtuous character state as the mean between two vice states, deficiency and excess. He thought each person naturally tends toward one of the extreme (or vice) states. We cultivate virtue when we bring our character into alignment with the “mean or intermediate state with regard to” feelings and actions, and in doing so we become “well off in relation to our feelings and actions” (Homiak 2019). Being virtuous requires more than simply developing a habit or character trait. An individual must voluntarily choose the rig"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:phil:p0299:02",
+          "document_id": "phil",
+          "page": 299,
+          "chapter": 9,
+          "section": null,
+          "score": 0.7209,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "tion of positive dispositions, making one’s tendencies closer to the mean state. A bad upbringing, in contrast, will promote the formation of negative dispositions, making one’s tendencies farther from the mean state (Aristotle [350 BCE] 1998, 1095b5). Artistotle on Virtue Read this passage from from Book II of Aristotle's Nicomachean Ethics (https://openstax.org/r/nicomachaen-2), considering what Aristotle means when he states that moral virtues come about as a result of habit. How should individuals make use of the two types of virtue to become virtuous? Virtue, then, being of two kinds, intellectual and moral, intellectual virtue in the main owes both its birth and its growth to teaching "
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:phil:p0294:00",
+          "document_id": "phil",
+          "page": 294,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6904,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "9.4 Virtue Ethics LEARNING OBJECTIVES By the end of this section, you will be able to: • Identify the central principles of virtue ethics. • Distinguish the major features of Confucianism. • Evaluate Aristotle’s moral theory. Virtue ethics takes a character-centered approach to morality. Whereas Mohists and utilitarians look to consequences to determine the rightness of an action and deontologists maintain that a right action is the one that conforms to moral rules and norms, virtue ethicists argue that right action flows from good character traits or dispositions. We become a good person, then, through the cultivation of character, self-reflection, and self-perfection. There is often a conn"
+        }
+      ]
+    },
+    {
+      "question_id": "t03",
+      "split": "test",
+      "type": "paraphrase",
+      "strategy": "B",
+      "question": "In the virtue-ethics account of character, how does a person's upbringing shape their tendencies relative to the ideal middle state?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 299,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 2,
+      "page_hit_at_1": false,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0298:05",
+          "document_id": "phil",
+          "page": 298,
+          "chapter": 9,
+          "section": "9.4 Virtue Ethics > Deliberation, Practical Wisdom, and Character",
+          "score": 0.7427,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "9.4 Virtue Ethics > Deliberation, Practical Wisdom, and Character\nTo exercise or possess virtue is to demonstrate excellent character. For ancient Greek and Roman philosophers, the pursuit of intentional, directed self-development to cultivate virtues is the pursuit of excellence. Someone with a virtuous character is consistent, firm, self-controlled, and well-off. Aristotle characterized the virtuous character state as the mean between two vice states, deficiency and excess. He thought each person naturally tends toward one of the extreme (or vice) states. We cultivate virtue when we bring our character into alignment with the “mean or intermediate state with regard to” feelings and actions, and in doing so we become “well off in relation to our feelings and actions” (Homiak 2019)."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0299:02",
+          "document_id": "phil",
+          "page": 299,
+          "chapter": 9,
+          "section": "9.4 Virtue Ethics > The Role of Habit",
+          "score": 0.6946,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "9.4 Virtue Ethics > The Role of Habit\nHabit and repetition develop dispositions. In Nicomachean Ethics, for example, Aristotle reminds us of the importance of upbringing. A good upbringing will promote the formation of positive dispositions, making one’s tendencies closer to the mean state. A bad upbringing, in contrast, will promote the formation of negative dispositions, making one’s tendencies farther from the mean state (Aristotle [350 BCE] 1998, 1095b5).\nArtistotle on Virtue\nRead this passage from from Book II of Aristotle's Nicomachean Ethics (https://openstax.org/r/nicomachaen-2), considering what Aristotle means when he states that moral virtues come about as a result of habit. How should individuals make use of the two types of virtue to become virtuous?"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0294:00",
+          "document_id": "phil",
+          "page": 294,
+          "chapter": 9,
+          "section": "9.4 Virtue Ethics > LEARNING OBJECTIVES",
+          "score": 0.6848,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "9.4 Virtue Ethics > LEARNING OBJECTIVES\nBy the end of this section, you will be able to:\n• Identify the central principles of virtue ethics.\n• Distinguish the major features of Confucianism.\n• Evaluate Aristotle’s moral theory.\nVirtue ethics takes a character-centered approach to morality. Whereas Mohists and utilitarians look to consequences to determine the rightness of an action and deontologists maintain that a right action is the one that conforms to moral rules and norms, virtue ethicists argue that right action flows from good character traits or dispositions. We become a good person, then, through the cultivation of character, self-reflection, and self-perfection."
+        }
+      ]
+    },
+    {
+      "question_id": "t03",
+      "split": "test",
+      "type": "paraphrase",
+      "strategy": "C",
+      "question": "In the virtue-ethics account of character, how does a person's upbringing shape their tendencies relative to the ideal middle state?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 299,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 2,
+      "page_hit_at_1": false,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0298:05",
+          "document_id": "phil",
+          "page": 298,
+          "chapter": 9,
+          "section": "9.4 Virtue Ethics > Deliberation, Practical Wisdom, and Character",
+          "score": 0.7427,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "9.4 Virtue Ethics > Deliberation, Practical Wisdom, and Character\nTo exercise or possess virtue is to demonstrate excellent character. For ancient Greek and Roman philosophers, the pursuit of intentional, directed self-development to cultivate virtues is the pursuit of excellence. Someone with a virtuous character is consistent, firm, self-controlled, and well-off. Aristotle characterized the virtuous character state as the mean between two vice states, deficiency and excess. He thought each person naturally tends toward one of the extreme (or vice) states. We cultivate virtue when we bring our character into alignment with the “mean or intermediate state with regard to” feelings and actions, and in doing so we become “well off in relation to our feelings and actions” (Homiak 2019)."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0299:02",
+          "document_id": "phil",
+          "page": 299,
+          "chapter": 9,
+          "section": "9.4 Virtue Ethics > The Role of Habit",
+          "score": 0.6946,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "9.4 Virtue Ethics > The Role of Habit\nHabit and repetition develop dispositions. In Nicomachean Ethics, for example, Aristotle reminds us of the importance of upbringing. A good upbringing will promote the formation of positive dispositions, making one’s tendencies closer to the mean state. A bad upbringing, in contrast, will promote the formation of negative dispositions, making one’s tendencies farther from the mean state (Aristotle [350 BCE] 1998, 1095b5).\nArtistotle on Virtue\nRead this passage from from Book II of Aristotle's Nicomachean Ethics (https://openstax.org/r/nicomachaen-2), considering what Aristotle means when he states that moral virtues come about as a result of habit. How should individuals make use of the two types of virtue to become virtuous?"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0294:00",
+          "document_id": "phil",
+          "page": 294,
+          "chapter": 9,
+          "section": "9.4 Virtue Ethics > LEARNING OBJECTIVES",
+          "score": 0.6848,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "9.4 Virtue Ethics > LEARNING OBJECTIVES\nBy the end of this section, you will be able to:\n• Identify the central principles of virtue ethics.\n• Distinguish the major features of Confucianism.\n• Evaluate Aristotle’s moral theory.\nVirtue ethics takes a character-centered approach to morality. Whereas Mohists and utilitarians look to consequences to determine the rightness of an action and deontologists maintain that a right action is the one that conforms to moral rules and norms, virtue ethicists argue that right action flows from good character traits or dispositions. We become a good person, then, through the cultivation of character, self-reflection, and self-perfection."
+        }
+      ]
+    },
+    {
+      "question_id": "t04",
+      "split": "test",
+      "type": "conditional",
+      "strategy": "A",
+      "question": "Under what circumstances do some ethicists regard altering human genes as morally acceptable, and when do they regard it as unacceptable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 332,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:phil:p0332:01",
+          "document_id": "phil",
+          "page": 332,
+          "chapter": 10,
+          "section": null,
+          "score": 0.7413,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": ",” whereas a gene editing enhancement (or positive genetic modification) is an intervention that is pursued to enhance or increase normal capacities and functioning (Gannett 2008). Ethicists argue that genetic modification is morally permissible when it aims at therapy and morally impermissible when it aims at enhancement. A therapy only aims to return an individual to a normal state of health, but an enhancement aims to go beyond an individual’s normal capabilities. In cases of enhancement, however, interventions are pursued because patients possess a desire to go beyond their current capacities. The latter run a greater risk of having unknown and long-term effects on the gene pool and gene"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:phil:p0332:07",
+          "document_id": "phil",
+          "page": 332,
+          "chapter": 10,
+          "section": null,
+          "score": 0.696,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "levant. Ethicists debate whether gene patents are generally beneficial or not, whether they produce more good or harm. They explore how they impact scientific progress and development, question whether they create conflicts of interest that harm patients or contribute to higher medical costs, and debate what makes"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:phil:p0332:00",
+          "document_id": "phil",
+          "page": 332,
+          "chapter": 10,
+          "section": null,
+          "score": 0.6914,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "to become part of the larger human gene pool. Ethicists have identified numerous ethical issues and concerns related to inheritable genetic modification. For example, it is unclear what long-term effects would result from gene modification, future generations cannot consent to genetic modification, and germ-line interventions may have a negative effect on biodiversity. Some ethicists also argue that the distinction between therapy and enhancement is morally relevant when considering genetic modification. A gene editing therapy (or negative genetic modification) is an intervention that is pursued to “restore normal function,” whereas a gene editing enhancement (or positive genetic modificatio"
+        }
+      ]
+    },
+    {
+      "question_id": "t04",
+      "split": "test",
+      "type": "conditional",
+      "strategy": "B",
+      "question": "Under what circumstances do some ethicists regard altering human genes as morally acceptable, and when do they regard it as unacceptable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 332,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0332:01",
+          "document_id": "phil",
+          "page": 332,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Gene Editing and Biodiversity",
+          "score": 0.7104,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Gene Editing and Biodiversity\nSome ethicists also argue that the distinction between therapy and enhancement is morally relevant when considering genetic modification. A gene editing therapy (or negative genetic modification) is an intervention that is pursued to “restore normal function,” whereas a gene editing enhancement (or positive genetic modification) is an intervention that is pursued to enhance or increase normal capacities and functioning (Gannett 2008). Ethicists argue that genetic modification is morally permissible when it aims at therapy and morally impermissible when it aims at enhancement. A therapy only aims to return an individual to a normal state of health, but an enhancement aims to go beyond an individual’s normal capabilities. In cases of enhancement, however, interventions are pursued because patients possess a desire to go beyond their current capacities. The latter run a greater risk of having unknown and long-term effects on the gene pool and genetic diversity."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0332:06",
+          "document_id": "phil",
+          "page": 332,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Patenting of Genetic Material",
+          "score": 0.7032,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Patenting of Genetic Material\nAn ethical position on gene patenting depends on what factors and outcomes are considered to be morally relevant. Ethicists debate whether gene patents are generally beneficial or not, whether they produce more good or harm. They explore how they impact scientific progress and development, question whether they create conflicts of interest that harm patients or contribute to higher medical costs, and debate what makes"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0331:02",
+          "document_id": "phil",
+          "page": 331,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > A Utilitarian Approach to Genetic Engineering",
+          "score": 0.6966,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > A Utilitarian Approach to Genetic Engineering\nWhether a utilitarian would find the practice of genetic engineering morally permissible when applied to humans would depend, as it so often does, on how it is used. Utilitarians would likely find human augmentation through gene editing a morally worthwhile endeavor if it improved overall human welfare and happiness. For instance, utilitarians would support the use of genetic modification to eliminate disease and disability. If it turns out to be an extremely costly intervention, however, utilitarians might not support it on the grounds that only the very wealthy would be able to access it."
+        }
+      ]
+    },
+    {
+      "question_id": "t04",
+      "split": "test",
+      "type": "conditional",
+      "strategy": "C",
+      "question": "Under what circumstances do some ethicists regard altering human genes as morally acceptable, and when do they regard it as unacceptable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 332,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0332:01",
+          "document_id": "phil",
+          "page": 332,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Gene Editing and Biodiversity",
+          "score": 0.7104,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Gene Editing and Biodiversity\nSome ethicists also argue that the distinction between therapy and enhancement is morally relevant when considering genetic modification. A gene editing therapy (or negative genetic modification) is an intervention that is pursued to “restore normal function,” whereas a gene editing enhancement (or positive genetic modification) is an intervention that is pursued to enhance or increase normal capacities and functioning (Gannett 2008). Ethicists argue that genetic modification is morally permissible when it aims at therapy and morally impermissible when it aims at enhancement. A therapy only aims to return an individual to a normal state of health, but an enhancement aims to go beyond an individual’s normal capabilities. In cases of enhancement, however, interventions are pursued because patients possess a desire to go beyond their current capacities. The latter run a greater risk of having unknown and long-term effects on the gene pool and genetic diversity."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0332:06",
+          "document_id": "phil",
+          "page": 332,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Patenting of Genetic Material",
+          "score": 0.7032,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Patenting of Genetic Material\nAn ethical position on gene patenting depends on what factors and outcomes are considered to be morally relevant. Ethicists debate whether gene patents are generally beneficial or not, whether they produce more good or harm. They explore how they impact scientific progress and development, question whether they create conflicts of interest that harm patients or contribute to higher medical costs, and debate what makes"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0331:02",
+          "document_id": "phil",
+          "page": 331,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > A Utilitarian Approach to Genetic Engineering",
+          "score": 0.6966,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > A Utilitarian Approach to Genetic Engineering\nWhether a utilitarian would find the practice of genetic engineering morally permissible when applied to humans would depend, as it so often does, on how it is used. Utilitarians would likely find human augmentation through gene editing a morally worthwhile endeavor if it improved overall human welfare and happiness. For instance, utilitarians would support the use of genetic modification to eliminate disease and disability. If it turns out to be an extremely costly intervention, however, utilitarians might not support it on the grounds that only the very wealthy would be able to access it."
+        }
+      ]
+    },
+    {
+      "question_id": "t05",
+      "split": "test",
+      "type": "direct",
+      "strategy": "A",
+      "question": "Which year is given for the federal statute that obliges employers to warn workers beforehand about large-scale layoffs and facility shutdowns?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 157,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0157:01",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": null,
+          "score": 0.723,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "s to take action. The Worker Adjustment and Retraining Notification (WARN) Act of 1989 has now been in effect for almost three decades, protecting workers and their families (as well as their communities) by mandating that employers provide sixty days’ advance notice of mass layoffs and plant closings (Figure 6.2). This law was enacted precisely because companies were not behaving ethically. Figure 6.2 The WARN law mandates advance notice of mass layoffs to workers so that they can adequately prepare for such an event. (attribution: Copyright Rice University, OpenStax, under CC BY NC-SA 4.0 license) A report by the Cornell University Institute of Labor Relations indicated that, prior to pass"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizlaw:p0102:00",
+          "document_id": "bizlaw",
+          "page": 102,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6005,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "for six unfair practices by labor unions (see box below). • 1959. The Labor Management Reporting and Disclosure Act, or Landrum-Griffin Act, was passed, which regulates the internal affairs of trade unions, as well as their officials’ relationships with employers. All union members are granted equal rights to vote for candidates, take part in membership meetings, and nominate candidates for office. • 1988. The Worker Adjustment and Retraining Notification (WARN) Act requires that employers with more than 100 employees give workers at least 60 days notice before engaging in layoffs or plant closings. Amendments of the Taft-Hartley Act Description 1 Protects employees from unfair coercion by u"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizethics:p0180:00",
+          "document_id": "bizethics",
+          "page": 180,
+          "chapter": 6,
+          "section": null,
+          "score": 0.5963,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Although the ECPA and National Labor Relations Act are both federal laws, individual states are free to pass laws that impose greater limitations, and several states have done so. Some require employers to provide employees advance written notice that specifies the types or methods of monitoring to which they will be subjected. Examples of state laws creating some degree of protection for workers include laws in California and Pennsylvania that require consent of both parties before any conversation can be monitored or recorded. Employees can bring common law privacy claims to challenge employer monitoring. (Common laws are those based on prior court decisions rather than on legislatively en"
+        }
+      ]
+    },
+    {
+      "question_id": "t05",
+      "split": "test",
+      "type": "direct",
+      "strategy": "B",
+      "question": "Which year is given for the federal statute that obliges employers to warn workers beforehand about large-scale layoffs and facility shutdowns?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 157,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0157:01",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": "Ethical Decision-Making and Leadership in the Workplace",
+          "score": 0.6889,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Ethical Decision-Making and Leadership in the Workplace\nHistorically, however, a significant number of companies and managers failed to demonstrate ethical leadership in downsizing, eventually leading Congress to take action. The Worker Adjustment and Retraining Notification (WARN) Act of 1989 has now been in effect for almost three decades, protecting workers and their families (as well as their communities) by mandating that employers provide sixty days’ advance notice of mass layoffs and plant closings (Figure 6.2). This law was enacted precisely because companies were not behaving ethically.\nFigure 6.2 The WARN law mandates advance notice of mass layoffs to workers so that they can adequately prepare for such an event. (attribution: Copyright Rice University, OpenStax, under CC BY NC-SA 4.0 license)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0102:00",
+          "document_id": "bizlaw",
+          "page": 102,
+          "chapter": 9,
+          "section": "Timeline of Developments in Labor Law",
+          "score": 0.6291,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Timeline of Developments in Labor Law\nfor six unfair practices by labor unions (see box below).\n• 1959. The Labor Management Reporting and Disclosure Act, or Landrum-Griffin Act, was passed, which regulates the internal affairs of trade unions, as well as their officials’ relationships with employers. All union members are granted equal rights to vote for candidates, take part in membership meetings, and nominate candidates for office.\n• 1988. The Worker Adjustment and Retraining Notification (WARN) Act requires that employers with more than 100 employees give workers at least 60 days notice before engaging in layoffs or plant closings."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0157:04",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.6127,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nThe primary federal law ensuring physical safety on the job is the Occupational Safety and Health Act (OSHA), which was passed in 1970.5 The goal of the law is to ensure that employers provide a workplace environment free of risk to employees’ safety and health, such as mechanical or electrical dangers, toxic chemicals, severe heat or cold, unsanitary conditions, and dangerous equipment. OSHA also refers to the Occupational Safety and Health Administration, which operates as a division of the Department of Labor and oversees enforcement of the law. This act created the National Institute for Occupational Safety and Health (NIOSH), which serves as the research institute for OSHA and enunciates appropriate standards for safety and health on the job.\nEmployer obligations under OSHA include the duty to provide a safe workplace free of serious hazards, to identify and eliminate health and safety hazards (Figure 6.3), to inform employees of hazards present on the"
+        }
+      ]
+    },
+    {
+      "question_id": "t05",
+      "split": "test",
+      "type": "direct",
+      "strategy": "C",
+      "question": "Which year is given for the federal statute that obliges employers to warn workers beforehand about large-scale layoffs and facility shutdowns?",
+      "filter_applied": {
+        "document_id": "bizethics"
+      },
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 157,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0157:01",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": "Ethical Decision-Making and Leadership in the Workplace",
+          "score": 0.6889,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Ethical Decision-Making and Leadership in the Workplace\nHistorically, however, a significant number of companies and managers failed to demonstrate ethical leadership in downsizing, eventually leading Congress to take action. The Worker Adjustment and Retraining Notification (WARN) Act of 1989 has now been in effect for almost three decades, protecting workers and their families (as well as their communities) by mandating that employers provide sixty days’ advance notice of mass layoffs and plant closings (Figure 6.2). This law was enacted precisely because companies were not behaving ethically.\nFigure 6.2 The WARN law mandates advance notice of mass layoffs to workers so that they can adequately prepare for such an event. (attribution: Copyright Rice University, OpenStax, under CC BY NC-SA 4.0 license)"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0157:04",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.6127,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nThe primary federal law ensuring physical safety on the job is the Occupational Safety and Health Act (OSHA), which was passed in 1970.5 The goal of the law is to ensure that employers provide a workplace environment free of risk to employees’ safety and health, such as mechanical or electrical dangers, toxic chemicals, severe heat or cold, unsanitary conditions, and dangerous equipment. OSHA also refers to the Occupational Safety and Health Administration, which operates as a division of the Department of Labor and oversees enforcement of the law. This act created the National Institute for Occupational Safety and Health (NIOSH), which serves as the research institute for OSHA and enunciates appropriate standards for safety and health on the job.\nEmployer obligations under OSHA include the duty to provide a safe workplace free of serious hazards, to identify and eliminate health and safety hazards (Figure 6.3), to inform employees of hazards present on the"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0211:06",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": "Whistleblowing: Risks and Rewards",
+          "score": 0.5846,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Whistleblowing: Risks and Rewards\nUnder many federal laws, an employer cannot retaliate by firing, demoting, or taking any other adverse action against workers who report injuries, concerns, or other protected activity. One of the first laws with a specific whistleblower protection provision was the Occupational Safety and Health Act of 1970. Since passage of that law, Congress has expanded whistleblower authority to protect workers who report violations of more than"
+        }
+      ]
+    }
+  ]
+}

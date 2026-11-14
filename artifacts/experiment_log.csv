@@ -1,4 +1,4 @@
 strategy,chunking,chunk_size,overlap,metadata,filter,vectorizer,hypothesis,dev_hit1,dev_hit3,test_hit1,test_hit3,notes
-A,,,,,,,,,,,,
-B,,,,,,,,,,,,
-C,,,,,,,,,,,,
+A,"fixed-size by chars, per page",700,70,"document_id,source,page,chapter",none,"BAAI/bge-base-en-v1.5 (768d, local, cosine, exact search)","naive fixed chunks cut ideas mid-sentence, so the strict (whole-quote) hit suffers",7/16,11/16,3/5,3/5,"737 chunks. Right page found 14-15/16 dev but quote split across chunks on d03,d05,d09,d16 (page hit@1 0.875 vs strict 0.4375)."
+B,"heading/paragraph hybrid, section title prefixed, per page",<=1000 chars body,0,A + section,none,"BAAI/bge-base-en-v1.5 (768d, local, cosine, exact search)",structure-aware chunks keep ideas whole and a heading gives context,13/16,15/16,2/5,3/5,"663 chunks. Dev: clearly better than A at Hit@1. Test: not better (t01 quote split; t02 answer buried in a long Timeline chunk, rank 4 in bizlaw)."
+C,same chunks/vectors as B,<=1000 chars body,0,A + section,"document_id (+chapter for d06), applied only to filter questions","BAAI/bge-base-en-v1.5 (768d, local, cosine, exact search)",scope filter removes decoy chunks from other books,13/16,15/16,2/5,3/5,Same strict Hit@1/Hit@3 as B on dev and test. The filter did change top-3 composition on d05,d06,t02,t05 (out-of-scope chunks removed, e.g. t02 loses 2 bizethics decoys) but no strict hit changed: t02 still missed in scope (answer chunk is rank 4 in bizlaw).

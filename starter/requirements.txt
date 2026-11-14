@@ -1,4 +1,8 @@
 # Core setup and PDF parsing. Choose and install an embedding SDK separately.
 psycopg[binary]==3.3.8
 pypdf>=5,<7
+pymupdf>=1.24  # text extraction used by src/ingestion.py and scripts/ (cleaner than pypdf on these PDFs)
+sentence-transformers>=3  # local embedding model BAAI/bge-base-en-v1.5 used by src/embeddings.py (tested with 6.3.0; pulls torch)
 python-dotenv>=1,<2
+fastapi>=0.110  # demo/server.py (chat UI backend; tested with 0.162.2)
+uvicorn>=0.29  # runs demo/server.py (tested with 0.54.0)

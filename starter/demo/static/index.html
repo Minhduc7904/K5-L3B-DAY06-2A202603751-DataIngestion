@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hỏi giáo trình</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Hỏi giáo trình</h1>
+        <p class="sub">Tìm đoạn liên quan trong 3 sách OpenStax và chỉ đúng chỗ trong PDF. Không dùng LLM: câu trả lời là câu gần nhất trích từ sách.</p>
+      </div>
+      <div class="controls">
+        <label>Cách chia đoạn
+          <select id="strategy">
+            <option value="B" selected>B – theo tiêu đề/đoạn</option>
+            <option value="A">A – cố định 700 ký tự</option>
+          </select>
+        </label>
+        <label>Giới hạn theo sách
+          <select id="book"><option value="">Tất cả sách</option></select>
+        </label>
+      </div>
+    </header>
+
+    <main id="messages" class="messages" aria-live="polite"></main>
+
+    <form id="form" class="composer" autocomplete="off">
+      <input id="input" type="text" placeholder="Nhập câu hỏi bằng tiếng Anh, ví dụ: Can someone under 18 cancel a contract?" maxlength="500" required>
+      <button type="submit" id="send">Gửi</button>
+    </form>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div class="modal-titles">
+          <strong id="modal-title"></strong>
+          <span id="modal-sub" class="muted"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="prev" title="Trang trước">◀</button>
+          <span id="pageinfo" class="pageinfo"></span>
+          <button type="button" id="next" title="Trang sau">▶</button>
+          <a id="open-pdf" class="btn-link" target="_blank" rel="noopener">Mở PDF gốc ↗</a>
+          <button type="button" id="close" data-close title="Đóng (Esc)">✕</button>
+        </div>
+      </div>
+      <div id="modal-note" class="modal-note"></div>
+      <div class="modal-body" id="modal-body"><img id="page-img" alt="Trang PDF"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

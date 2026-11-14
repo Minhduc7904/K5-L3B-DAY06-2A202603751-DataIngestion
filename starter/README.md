@@ -1,5 +1,7 @@
 # Starter · PostgreSQL + pgvector
 
+> **Trạng thái bài làm:** các file trong `src/` đã được hiện thực (đọc PDF, chia chunk A/B, embedding `BAAI/bge-base-en-v1.5` local, lưu pgvector, đánh giá). Lệnh setup và chạy đầy đủ nằm trong [README gốc](../README.md); phần dưới đây là hướng dẫn gốc của bộ khởi động, giữ lại để tham khảo cách dựng database (mục 1).
+
 Bộ khởi động **tùy chọn** cho lab cá nhân. Docker Compose tạo PostgreSQL + pgvector local; các file trong `src/` là **khung pseudocode có TODO**, chưa đọc tài liệu, tạo embedding, lưu vector hay chạy benchmark. Bạn cần tự hiện thực. Vẫn có thể chọn Qdrant, Chroma hoặc vector store tương đương theo [GUIDE.md](../GUIDE.md).
 
 ## Cấu trúc

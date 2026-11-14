@@ -1,0 +1,3029 @@
+{
+  "split": "dev",
+  "run_at_utc": "2026-11-14T04:53:39+00:00",
+  "questions": 16,
+  "top_k": 3,
+  "configs": {
+    "A": [
+      "A",
+      false
+    ],
+    "B": [
+      "B",
+      false
+    ],
+    "C": [
+      "B",
+      true
+    ]
+  },
+  "embedding": {
+    "provider": "local (Sentence Transformers)",
+    "model": "BAAI/bge-base-en-v1.5",
+    "dimensions": 768,
+    "device": "cpu",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0",
+    "max_seq_length": 512,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "document_prefix": "",
+    "normalized": true,
+    "cost_usd": 0.0,
+    "texts_embedded": 16,
+    "chars_embedded": 2735,
+    "seconds": 0.63
+  },
+  "database": {
+    "postgresql": "16.16 (Debian 16.16-1.pgdg12+1)",
+    "pgvector": "0.8.7",
+    "driver": "psycopg 3.3.8",
+    "search": "exact (sequential scan, cosine distance <=>), no ANN index"
+  },
+  "store_counts": {
+    "A": {
+      "rows": 737,
+      "distinct_chunk_ids": 737,
+      "documents": 3
+    },
+    "B": {
+      "rows": 663,
+      "distinct_chunk_ids": 663,
+      "documents": 3
+    }
+  },
+  "seconds": 2.07,
+  "summary": {
+    "A": {
+      "dev": {
+        "all": {
+          "n": 16,
+          "hit_at_1": 0.438,
+          "hit_at_1_count": 7,
+          "hit_at_3": 0.688,
+          "hit_at_3_count": 11,
+          "page_hit_at_1": 0.875,
+          "page_hit_at_3": 0.938
+        },
+        "filter_questions": {
+          "n": 3,
+          "hit_at_1": 0.667,
+          "hit_at_1_count": 2,
+          "hit_at_3": 0.667,
+          "hit_at_3_count": 2,
+          "page_hit_at_1": 1.0,
+          "page_hit_at_3": 1.0
+        }
+      }
+    },
+    "B": {
+      "dev": {
+        "all": {
+          "n": 16,
+          "hit_at_1": 0.812,
+          "hit_at_1_count": 13,
+          "hit_at_3": 0.938,
+          "hit_at_3_count": 15,
+          "page_hit_at_1": 0.875,
+          "page_hit_at_3": 0.938
+        },
+        "filter_questions": {
+          "n": 3,
+          "hit_at_1": 1.0,
+          "hit_at_1_count": 3,
+          "hit_at_3": 1.0,
+          "hit_at_3_count": 3,
+          "page_hit_at_1": 1.0,
+          "page_hit_at_3": 1.0
+        }
+      }
+    },
+    "C": {
+      "dev": {
+        "all": {
+          "n": 16,
+          "hit_at_1": 0.812,
+          "hit_at_1_count": 13,
+          "hit_at_3": 0.938,
+          "hit_at_3_count": 15,
+          "page_hit_at_1": 0.875,
+          "page_hit_at_3": 0.938,
+          "all_top3_inside_filter_scope": true
+        },
+        "filter_questions": {
+          "n": 3,
+          "hit_at_1": 1.0,
+          "hit_at_1_count": 3,
+          "hit_at_3": 1.0,
+          "hit_at_3_count": 3,
+          "page_hit_at_1": 1.0,
+          "page_hit_at_3": 1.0,
+          "all_top3_inside_filter_scope": true
+        }
+      }
+    }
+  },
+  "traces": [
+    {
+      "question_id": "d01",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "A",
+      "question": "In Kant's second main test of a moral rule, how must we treat other people, and ourselves?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 291,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 2,
+      "page_hit_at_1": false,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:phil:p0329:06",
+          "document_id": "phil",
+          "page": 329,
+          "chapter": 10,
+          "section": null,
+          "score": 0.6921,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": " moral theory provides a framework for the philosophy of utilitarianism and deontology. A deontologist like Kant would examine the relevant rules and norms that apply to clinical trials. For Kant, an important rule that must be considered when using human research subjects is the imperative to always treat all persons as ends in themselves, never as means only. In other words, Kant believed that all people have inherent worth and value that is not dependent simply on usefulness for some end or goal. Kant’s ethics"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:phil:p0291:02",
+          "document_id": "phil",
+          "page": 291,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6849,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "nstudents begin to lie—the bookseller will catch on and likely begin to ask for identification. Therefore, the rule you are following, “I can lie to get a discount,” cannot be made universal and is immoral. Moral law must be applicable to all rational beings. The Humanity Formulation The humanity formulation focuses on how we ought to treat rational beings, whether oneself or others. Kant thought that every person possesses the same inherent value and worth because we are all rational beings. Kant writes, “So act that you use humanity, in your own person as well as in the person of any other, always at the same time as an end, never merely as a means” (Kant 1997a, 4:429). The humanity formul"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:phil:p0291:04",
+          "document_id": "phil",
+          "page": 291,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6797,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "to make a rational decision. To do so, is always wrong, for it overlooks the inherent value we all possess as rational beings who possess a will and who are capable of acting as free, rational agents. Note that Kant is not saying that we cannot rely on other humans to help us achieve a goal. Kant uses the term “never merely as a means” and so indicates that so long as we treat others as humans, and do not impair their ability to act as rational agents, we can derive benefit from others. Humans must cooperate, but in doing so, should treat each other as ends-in-themselves, as rational beings. Notice that we can arrive at the same imperative from either the universal law formulation or the hum"
+        }
+      ]
+    },
+    {
+      "question_id": "d01",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "B",
+      "question": "In Kant's second main test of a moral rule, how must we treat other people, and ourselves?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 291,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 2,
+      "page_hit_at_1": false,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0329:05",
+          "document_id": "phil",
+          "page": 329,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Normative Moral Frameworks Applied to Clinical Trials",
+          "score": 0.7057,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Normative Moral Frameworks Applied to Clinical Trials\nA deontologist like Kant would examine the relevant rules and norms that apply to clinical trials. For Kant, an important rule that must be considered when using human research subjects is the imperative to always treat all persons as ends in themselves, never as means only. In other words, Kant believed that all people have inherent worth and value that is not dependent simply on usefulness for some end or goal. Kant’s ethics"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0291:03",
+          "document_id": "phil",
+          "page": 291,
+          "chapter": 9,
+          "section": "9.3 Deontology > The Humanity Formulation",
+          "score": 0.7029,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "9.3 Deontology > The Humanity Formulation\nThe humanity formulation focuses on how we ought to treat rational beings, whether oneself or others. Kant thought that every person possesses the same inherent value and worth because we are all rational beings. Kant writes, “So act that you use humanity, in your own person as well as in the person of any other, always at the same time as an end, never merely as a means” (Kant 1997a, 4:429). The humanity formulation therefore asks us to consider whether our actions treat others and ourselves as ends, as entities valuable in themselves, or whether we seek to reduce rational beings to the status of a mere means, as valuable only in that they help us achieve our goal. When we lie to someone, we fail to treat them as a person. We have obstructed their ability to act as a human, as a rational being that has the ability to rise up above impulses and make decisions based on reason."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0291:04",
+          "document_id": "phil",
+          "page": 291,
+          "chapter": 9,
+          "section": "9.3 Deontology > The Humanity Formulation",
+          "score": 0.6794,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "9.3 Deontology > The Humanity Formulation\nBy telling a lie, we have failed to provide the basic information another human needs to make a rational decision. To do so, is always wrong, for it overlooks the inherent value we all possess as rational beings who possess a will and who are capable of acting as free, rational agents.\nNote that Kant is not saying that we cannot rely on other humans to help us achieve a goal. Kant uses the term “never merely as a means” and so indicates that so long as we treat others as humans, and do not impair their ability to act as rational agents, we can derive benefit from others. Humans must cooperate, but in doing so, should treat each other as ends-in-themselves, as rational beings."
+        }
+      ]
+    },
+    {
+      "question_id": "d01",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "C",
+      "question": "In Kant's second main test of a moral rule, how must we treat other people, and ourselves?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 291,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 2,
+      "page_hit_at_1": false,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0329:05",
+          "document_id": "phil",
+          "page": 329,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Normative Moral Frameworks Applied to Clinical Trials",
+          "score": 0.7057,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Normative Moral Frameworks Applied to Clinical Trials\nA deontologist like Kant would examine the relevant rules and norms that apply to clinical trials. For Kant, an important rule that must be considered when using human research subjects is the imperative to always treat all persons as ends in themselves, never as means only. In other words, Kant believed that all people have inherent worth and value that is not dependent simply on usefulness for some end or goal. Kant’s ethics"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0291:03",
+          "document_id": "phil",
+          "page": 291,
+          "chapter": 9,
+          "section": "9.3 Deontology > The Humanity Formulation",
+          "score": 0.7029,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "9.3 Deontology > The Humanity Formulation\nThe humanity formulation focuses on how we ought to treat rational beings, whether oneself or others. Kant thought that every person possesses the same inherent value and worth because we are all rational beings. Kant writes, “So act that you use humanity, in your own person as well as in the person of any other, always at the same time as an end, never merely as a means” (Kant 1997a, 4:429). The humanity formulation therefore asks us to consider whether our actions treat others and ourselves as ends, as entities valuable in themselves, or whether we seek to reduce rational beings to the status of a mere means, as valuable only in that they help us achieve our goal. When we lie to someone, we fail to treat them as a person. We have obstructed their ability to act as a human, as a rational being that has the ability to rise up above impulses and make decisions based on reason."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0291:04",
+          "document_id": "phil",
+          "page": 291,
+          "chapter": 9,
+          "section": "9.3 Deontology > The Humanity Formulation",
+          "score": 0.6794,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "9.3 Deontology > The Humanity Formulation\nBy telling a lie, we have failed to provide the basic information another human needs to make a rational decision. To do so, is always wrong, for it overlooks the inherent value we all possess as rational beings who possess a will and who are capable of acting as free, rational agents.\nNote that Kant is not saying that we cannot rely on other humans to help us achieve a goal. Kant uses the term “never merely as a means” and so indicates that so long as we treat others as humans, and do not impair their ability to act as rational agents, we can derive benefit from others. Humans must cooperate, but in doing so, should treat each other as ends-in-themselves, as rational beings."
+        }
+      ]
+    },
+    {
+      "question_id": "d02",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "A",
+      "question": "Which kind of euthanasia does the utilitarian philosopher Peter Singer still reject, and how is it defined?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 326,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 2,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:phil:p0326:03",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": null,
+          "score": 0.7173,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "or means that this respirator cannot be used by another patient. A utilitarian would argue that if the patient on the respirator has no chance of recovery while other patients who may recover need the respirator, the respirator should be given to those with hope of recovery. In such a system of considerations, the benefits of keeping a patient alive may include the extra time the patient or the loved ones need to prepare for death and/or the preservation of the sanctity of life as a value within the community. Australian moral philosopher Peter Singer (b. 1946), arguing from the utilitarian point of view, supports euthanasia in most of its forms. In Singer’s view, whether euthanasia is moral"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:phil:p0326:04",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": null,
+          "score": 0.694,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "ia in most of its forms. In Singer’s view, whether euthanasia is morally permissible depends in part on whether a person’s life is still worth living, whether they still have quality of life. Singer holds that it is moral to help someone avoid the unnecessary pain of a prolonged death and immoral to withhold assistance when a person has voluntarily and consciously waived their right to life. The only form of euthanasia Signer opposes is involuntary euthanasia. Euthanasia is involuntary when the decision to euthanize is made without patient input and against their interests. Other Philosophical Views on Euthanasia American ethicist James Rachels (1941–2003) famously challenged the conventiona"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:phil:p0326:02",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": null,
+          "score": 0.6254,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "ished from euthanasia because the patient terminates their own life, whereas euthanasia involves the active or passive termination of the patient’s life by a physician. Utilitarian Views of Euthanasia Utilitarian philosophers generally advocate seeking the greatest happiness for the largest number of people. Utilitarians weigh the benefits of keeping a person alive against the suffering of the patient and their loved ones and the expense and opportunity costs of caring for the individual. Opportunity cost refers to what is lost by choosing one option over another. For example, choosing to keep a patient alive on a respirator means that this respirator cannot be used by another patient. A uti"
+        }
+      ]
+    },
+    {
+      "question_id": "d02",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "B",
+      "question": "Which kind of euthanasia does the utilitarian philosopher Peter Singer still reject, and how is it defined?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 326,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0326:03",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Utilitarian Views of Euthanasia",
+          "score": 0.831,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Utilitarian Views of Euthanasia\nAustralian moral philosopher Peter Singer (b. 1946), arguing from the utilitarian point of view, supports euthanasia in most of its forms. In Singer’s view, whether euthanasia is morally permissible depends in part on whether a person’s life is still worth living, whether they still have quality of life. Singer holds that it is moral to help someone avoid the unnecessary pain of a prolonged death and immoral to withhold assistance when a person has voluntarily and consciously waived their right to life. The only form of euthanasia Signer opposes is involuntary euthanasia. Euthanasia is involuntary when the decision to euthanize is made without patient input and against their interests."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0326:02",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Utilitarian Views of Euthanasia",
+          "score": 0.6426,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Utilitarian Views of Euthanasia\nUtilitarian philosophers generally advocate seeking the greatest happiness for the largest number of people. Utilitarians weigh the benefits of keeping a person alive against the suffering of the patient and their loved ones and the expense and opportunity costs of caring for the individual. Opportunity cost refers to what is lost by choosing one option over another. For example, choosing to keep a patient alive on a respirator means that this respirator cannot be used by another patient. A utilitarian would argue that if the patient on the respirator has no chance of recovery while other patients who may recover need the respirator, the respirator should be given to those with hope of recovery. In such a system of considerations, the benefits of keeping a patient alive may include the extra time the patient or the loved ones need to prepare for death and/or the preservation of the sanctity of life as a value within the community."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0326:04",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Other Philosophical Views on Euthanasia",
+          "score": 0.6336,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Other Philosophical Views on Euthanasia\nAmerican ethicist James Rachels (1941–2003) famously challenged the conventional view that active euthanasia is morally wrong whereas passive euthanasia is (at least sometimes) morally permissible. Rachels pointed out that in both active and passive euthanasia the intent is the same, to end suffering, and the result is the same, the termination of the patient’s life. The difference, however, is that active euthanasia causes the immediate cessation of patient suffering, whereas passive euthanasia may result in prolonged suffering for the patient because death is not immediate. Passive euthanasia results in greater suffering than active euthanasia. Therefore, Rachels argued not only that active euthanasia is permissible in all cases where passive euthanasia is permissible but that active euthanasia is preferrable because it brings an immediate end to patient suffering."
+        }
+      ]
+    },
+    {
+      "question_id": "d02",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "C",
+      "question": "Which kind of euthanasia does the utilitarian philosopher Peter Singer still reject, and how is it defined?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 326,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0326:03",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Utilitarian Views of Euthanasia",
+          "score": 0.831,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Utilitarian Views of Euthanasia\nAustralian moral philosopher Peter Singer (b. 1946), arguing from the utilitarian point of view, supports euthanasia in most of its forms. In Singer’s view, whether euthanasia is morally permissible depends in part on whether a person’s life is still worth living, whether they still have quality of life. Singer holds that it is moral to help someone avoid the unnecessary pain of a prolonged death and immoral to withhold assistance when a person has voluntarily and consciously waived their right to life. The only form of euthanasia Signer opposes is involuntary euthanasia. Euthanasia is involuntary when the decision to euthanize is made without patient input and against their interests."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0326:02",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Utilitarian Views of Euthanasia",
+          "score": 0.6426,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Utilitarian Views of Euthanasia\nUtilitarian philosophers generally advocate seeking the greatest happiness for the largest number of people. Utilitarians weigh the benefits of keeping a person alive against the suffering of the patient and their loved ones and the expense and opportunity costs of caring for the individual. Opportunity cost refers to what is lost by choosing one option over another. For example, choosing to keep a patient alive on a respirator means that this respirator cannot be used by another patient. A utilitarian would argue that if the patient on the respirator has no chance of recovery while other patients who may recover need the respirator, the respirator should be given to those with hope of recovery. In such a system of considerations, the benefits of keeping a patient alive may include the extra time the patient or the loved ones need to prepare for death and/or the preservation of the sanctity of life as a value within the community."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0326:04",
+          "document_id": "phil",
+          "page": 326,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Other Philosophical Views on Euthanasia",
+          "score": 0.6336,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Other Philosophical Views on Euthanasia\nAmerican ethicist James Rachels (1941–2003) famously challenged the conventional view that active euthanasia is morally wrong whereas passive euthanasia is (at least sometimes) morally permissible. Rachels pointed out that in both active and passive euthanasia the intent is the same, to end suffering, and the result is the same, the termination of the patient’s life. The difference, however, is that active euthanasia causes the immediate cessation of patient suffering, whereas passive euthanasia may result in prolonged suffering for the patient because death is not immediate. Passive euthanasia results in greater suffering than active euthanasia. Therefore, Rachels argued not only that active euthanasia is permissible in all cases where passive euthanasia is permissible but that active euthanasia is preferrable because it brings an immediate end to patient suffering."
+        }
+      ]
+    },
+    {
+      "question_id": "d03",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "A",
+      "question": "Which ethical principle does informed consent protect for people who take part in a clinical trial?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 328,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:phil:p0328:01",
+          "document_id": "phil",
+          "page": 328,
+          "chapter": 10,
+          "section": null,
+          "score": 0.7831,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "cal trials, participant autonomy is protected when potential participants are entered in a trial only after giving their informed consent. Informed consent means an individual is provided all the relevant information about a trial to make their own decision about whether to participate. Participant autonomy and informed consent protect participants from exploitation. Principle of beneficence: The principle of beneficence proposes that we should act in ways that benefit others or that are for the good of others. In research settings involving human subjects, researchers satisfy beneficence by considering the interests of participants, ensuring participants are treated fairly, and considering "
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:phil:p0329:02",
+          "document_id": "phil",
+          "page": 329,
+          "chapter": 10,
+          "section": null,
+          "score": 0.7339,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "d in exploitative trials, their “consent” is often a consequence of coercion, whether explicit or implicit. Issues of coercion occur when recruiters, for example, withhold important information about the trial, misrepresent trial goals, take advantage of participants’ desperate situations, and fail to adequately bridge language barriers to ensure trial parameters and participation requirements are understood. Normative Moral Frameworks Applied to Clinical Trials The four main ethical concepts discussed above can (and should) guide decision-making in a clinical setting. Not only do normative moral frameworks provide additional and more robust guidance for moral decision making and conduct, bu"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:phil:p0327:02",
+          "document_id": "phil",
+          "page": 327,
+          "chapter": 10,
+          "section": null,
+          "score": 0.7216,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": ", for example, informed consent, access to medical resources, and whether the ends of using human subjects justify the means. Identifying and debating these ethical issues can promote, where applicable, changes to the way trials are conducted to address areas of concern. FIGURE 10.4 Ongoing clinical trials nationwide as of November 14, 2021. (source: National Library of Medicine; attribution: Copyright Rice University, OpenStax, under CC BY NC-SA 4.0 license) Equipoise and Double-Blind Methods In randomized clinical trials, a random process determines the treatment each participant receives. Randomization is used to ensure that researchers don’t influence data by assigning treatments based o"
+        }
+      ]
+    },
+    {
+      "question_id": "d03",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "B",
+      "question": "Which ethical principle does informed consent protect for people who take part in a clinical trial?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 328,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0328:01",
+          "document_id": "phil",
+          "page": 328,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Four Guiding Principles",
+          "score": 0.7932,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Four Guiding Principles\nTrials involving human subjects have historically been a source of difficult ethical issues. There are four main ethical principles that can guide our thinking whenever faced with ethical issues in physician and patient or researcher and participant relationships, namely the principles of autonomy, beneficence, nonmaleficence, and justice.\nPrinciple of autonomy: The principle of autonomy states that in clinical settings, patients have a right to exercise agency or self-determination when it comes to making decisions about their own health care. In clinical trials, participant autonomy is protected when potential participants are entered in a trial only after giving their informed consent. Informed consent means an individual is provided all the relevant information about a trial to make their own decision about whether to participate. Participant autonomy and informed consent protect participants from exploitation."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0330:00",
+          "document_id": "phil",
+          "page": 330,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Normative Moral Frameworks Applied to Clinical Trials",
+          "score": 0.7223,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Normative Moral Frameworks Applied to Clinical Trials\nemphasizes the rights of human subjects and makes clear that potential research subjects must make an informed, free decision whether to participate in a clinical trial. Additionally, human beings’ rights cannot be ignored or denied because some other end (e.g., the goals of science, profits, or even greater human interests) is deemed more valuable. A Kantian approach would affirm the rights, choice, and autonomy of trial participants.\nCare ethics takes a character-centered approach, but it makes the values of caring central in our moral deliberation and decision-making. Care ethics uses the caring relationship as the ethical paradigm and thus highlights the importance of subjective and concrete factors when evaluating the rightness of certain actions and choices. In clinical trials, care ethics reminds us to value all humans and consider the importance of virtues like compassion and empathy when interacting with and treating patients.\nCONNECTIONS"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0327:04",
+          "document_id": "phil",
+          "page": 327,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Equipoise and Double-Blind Methods",
+          "score": 0.7214,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Equipoise and Double-Blind Methods\nThe principle of clinical equipoise offers a way to conduct randomized trials in a way that balances the interests of participants and aims of science. A trial satisfies the principle of clinical equipoise when (1) there are no treatments that exist that are better than the ones being used in the trial and (2) clinical evidence does not favor the use of one of the treatments in the trial for the participants involved. If it obtains, clinical equipoise suggests that a trial does not sacrifice the interests of participants in the pursuit of scientific information and data. It balances the interests of trial participants and scientific interests in a clinical trial so"
+        }
+      ]
+    },
+    {
+      "question_id": "d03",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "C",
+      "question": "Which ethical principle does informed consent protect for people who take part in a clinical trial?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 328,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0328:01",
+          "document_id": "phil",
+          "page": 328,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Four Guiding Principles",
+          "score": 0.7932,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Four Guiding Principles\nTrials involving human subjects have historically been a source of difficult ethical issues. There are four main ethical principles that can guide our thinking whenever faced with ethical issues in physician and patient or researcher and participant relationships, namely the principles of autonomy, beneficence, nonmaleficence, and justice.\nPrinciple of autonomy: The principle of autonomy states that in clinical settings, patients have a right to exercise agency or self-determination when it comes to making decisions about their own health care. In clinical trials, participant autonomy is protected when potential participants are entered in a trial only after giving their informed consent. Informed consent means an individual is provided all the relevant information about a trial to make their own decision about whether to participate. Participant autonomy and informed consent protect participants from exploitation."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0330:00",
+          "document_id": "phil",
+          "page": 330,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Normative Moral Frameworks Applied to Clinical Trials",
+          "score": 0.7223,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Normative Moral Frameworks Applied to Clinical Trials\nemphasizes the rights of human subjects and makes clear that potential research subjects must make an informed, free decision whether to participate in a clinical trial. Additionally, human beings’ rights cannot be ignored or denied because some other end (e.g., the goals of science, profits, or even greater human interests) is deemed more valuable. A Kantian approach would affirm the rights, choice, and autonomy of trial participants.\nCare ethics takes a character-centered approach, but it makes the values of caring central in our moral deliberation and decision-making. Care ethics uses the caring relationship as the ethical paradigm and thus highlights the importance of subjective and concrete factors when evaluating the rightness of certain actions and choices. In clinical trials, care ethics reminds us to value all humans and consider the importance of virtues like compassion and empathy when interacting with and treating patients.\nCONNECTIONS"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0327:04",
+          "document_id": "phil",
+          "page": 327,
+          "chapter": 10,
+          "section": "10.1 The Challenge of Bioethics > Equipoise and Double-Blind Methods",
+          "score": 0.7214,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.1 The Challenge of Bioethics > Equipoise and Double-Blind Methods\nThe principle of clinical equipoise offers a way to conduct randomized trials in a way that balances the interests of participants and aims of science. A trial satisfies the principle of clinical equipoise when (1) there are no treatments that exist that are better than the ones being used in the trial and (2) clinical evidence does not favor the use of one of the treatments in the trial for the participants involved. If it obtains, clinical equipoise suggests that a trial does not sacrifice the interests of participants in the pursuit of scientific information and data. It balances the interests of trial participants and scientific interests in a clinical trial so"
+        }
+      ]
+    },
+    {
+      "question_id": "d04",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "A",
+      "question": "Who introduced the term deep ecology, and what does this view assume about living things?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 337,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 2,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:phil:p0337:03",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": null,
+          "score": 0.7074,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "te entities. Instead, all of nature, including human beings, should be understood in terms of their relationships with everything else. This interrelatedness implies a responsibility to act in ways that respect the intrinsic value of all living things and promote life in the broadest sense. For deep ecologists, a first step in this approach is to become sensitive to and aware of the deep relationships that exist between everything in nature. Aware that we are more than this body and this mind, that we are members of a larger whole, we recognize that we have an obligation to promote and care for the natural world. Naess thought of deep ecology as a movement promoting a radical new worldview t"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:phil:p0337:02",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": null,
+          "score": 0.6627,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "ast to the anthropocentricism that has long dominated Western thinking about the environment, deep ecology, a term first coined by Norwegian philosopher Arne Naess (1912–2009), assumes that all living things are valuable in their own right (Naess 1973). If all life has intrinsic value, then all life is deserving of respect. Deep ecology thus advocates a practice of restraint when it comes to the environment and to nonhuman life. Deep ecology argues that we need to fundamentally change how we think about ourselves and our relationship to nature. This approach proposes that it is wrong to view ourselves as individual, separate entities. Instead, all of nature, including human beings, should be"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:phil:p0337:05",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": null,
+          "score": 0.6009,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "r clean water. Social Ecology Social ecologists see environmental problems as stemming from the same faulty political and economic system that promotes inequity and is responsible for racism, sexism, and classism. In this view, capitalism has created a system of domination over both humanity and nature and has turned nature into just one more commodity. Murray Bookchin (1921–2006), an American political philosopher and a founder of social ecology, was highly influential in this line of thought. Bookchin believed that most, if not all, of the problems that make up our current environmental crisis are the result of long-standing social problems. He argued that the only way to address our ecolo"
+        }
+      ]
+    },
+    {
+      "question_id": "d04",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "B",
+      "question": "Who introduced the term deep ecology, and what does this view assume about living things?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 337,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0337:02",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature",
+          "score": 0.7422,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature\nIn stark contrast to the anthropocentricism that has long dominated Western thinking about the environment, deep ecology, a term first coined by Norwegian philosopher Arne Naess (1912–2009), assumes that all living things are valuable in their own right (Naess 1973). If all life has intrinsic value, then all life is deserving of respect. Deep ecology thus advocates a practice of restraint when it comes to the environment and to nonhuman life."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0337:03",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature",
+          "score": 0.7006,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature\nDeep ecology argues that we need to fundamentally change how we think about ourselves and our relationship to nature. This approach proposes that it is wrong to view ourselves as individual, separate entities. Instead, all of nature, including human beings, should be understood in terms of their relationships with everything else. This interrelatedness implies a responsibility to act in ways that respect the intrinsic value of all living things and promote life in the broadest sense. For deep ecologists, a first step in this approach is to become sensitive to and aware of the deep relationships that exist between everything in nature. Aware that we are more than this body and this mind, that we are members of a larger whole, we recognize that we have an obligation to promote and care for the natural world. Naess thought of deep ecology as a movement promoting a radical new worldview that contrasted sharply with the traditional view that valued nature only as a means to human ends."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0337:04",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature",
+          "score": 0.6587,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature\nCritics of deep ecology sometimes note that it is a position of privilege taken by people in developed nations and that less industrialized countries may not be in a position to respect the environment in the same way when their own survival is at risk. Environmental initiatives may be challenging for smaller, less industrialized countries to pursue. In these nations, the call to environmentalism may ring hollow to those who face a daily struggle for food or clean water."
+        }
+      ]
+    },
+    {
+      "question_id": "d04",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "C",
+      "question": "Who introduced the term deep ecology, and what does this view assume about living things?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "phil",
+        "page": 337,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:phil:p0337:02",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature",
+          "score": 0.7422,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature\nIn stark contrast to the anthropocentricism that has long dominated Western thinking about the environment, deep ecology, a term first coined by Norwegian philosopher Arne Naess (1912–2009), assumes that all living things are valuable in their own right (Naess 1973). If all life has intrinsic value, then all life is deserving of respect. Deep ecology thus advocates a practice of restraint when it comes to the environment and to nonhuman life."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:phil:p0337:03",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature",
+          "score": 0.7006,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature\nDeep ecology argues that we need to fundamentally change how we think about ourselves and our relationship to nature. This approach proposes that it is wrong to view ourselves as individual, separate entities. Instead, all of nature, including human beings, should be understood in terms of their relationships with everything else. This interrelatedness implies a responsibility to act in ways that respect the intrinsic value of all living things and promote life in the broadest sense. For deep ecologists, a first step in this approach is to become sensitive to and aware of the deep relationships that exist between everything in nature. Aware that we are more than this body and this mind, that we are members of a larger whole, we recognize that we have an obligation to promote and care for the natural world. Naess thought of deep ecology as a movement promoting a radical new worldview that contrasted sharply with the traditional view that valued nature only as a means to human ends."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:phil:p0337:04",
+          "document_id": "phil",
+          "page": 337,
+          "chapter": 10,
+          "section": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature",
+          "score": 0.6587,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "10.2 Environmental Ethics > Deep Ecology and the Intrinsic Value of Nature\nCritics of deep ecology sometimes note that it is a position of privilege taken by people in developed nations and that less industrialized countries may not be in a position to respect the environment in the same way when their own survival is at risk. Environmental initiatives may be challenging for smaller, less industrialized countries to pursue. In these nations, the call to environmentalism may ring hollow to those who face a daily struggle for food or clean water."
+        }
+      ]
+    },
+    {
+      "question_id": "d05",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "A",
+      "question": "What protection do workers have against employer punishment if they complain to the workplace safety agency about hazards?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 158,
+        "alt_valid_pages": [
+          [
+            "bizethics",
+            211
+          ]
+        ]
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0158:01",
+          "document_id": "bizethics",
+          "page": 158,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6593,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "s on the job were common, as was the presence of children in the workforce. McShane received no compensation for his injuries. (credit: modification of “Lewis Wickes Hines - Harry McShane 1908” by “Fordmadoxfraud”/Wikimedia Commons, Public Domain) OSHA and related regulations give employees several important rights, including the right to make a confidential complaint with OSHA that might result in an inspection of the workplace, to obtain information about the hazards of the workplace and ways to avoid harm, to obtain and review documentation of work-related illnesses and injuries at the job site, to obtain copies of tests done to measure workplace hazards, and protection against any employ"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0158:02",
+          "document_id": "bizethics",
+          "page": 158,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6472,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "s done to measure workplace hazards, and protection against any employer sanctions as a consequence of complaining to OSHA about workplace conditions or hazards.6 A worker who believes his or her OSHA rights are being violated can make an anonymous report. OSHA will then establish whether there are reasonable grounds for believing a violation exists. If so, OSHA will conduct an inspection of the workplace and report any findings to the employer and employee, or their representatives, including any steps needed to correct safety and health issues. OSHA has the authority to levy significant fines against companies that commit serious violations. The largest imposed to date were against BP, the"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:phil:p0341:00",
+          "document_id": "phil",
+          "page": 341,
+          "chapter": 10,
+          "section": null,
+          "score": 0.6466,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "FIGURE 10.9 Safety helmets and other protective equipment are a common sight at construction sites today, but safety was not always a primary concern in the workplace. (credit: “SRR Construction Employees Reach 12-Year Milestone of Working Safe” by Savannah River Site/Flickr, CC BY 2.0) More recent legislation affords employees the right to lodge confidential complaints against their employer. Complaints may point to hazards in the workplace, work-related illnesses, or anything else that endangers employee health and safety. If concerns are verified, the company must correct these violations or face fines from the government. Cutting costs in manufacturing processes, while it theoretically s"
+        }
+      ]
+    },
+    {
+      "question_id": "d05",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "B",
+      "question": "What protection do workers have against employer punishment if they complain to the workplace safety agency about hazards?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 158,
+        "alt_valid_pages": [
+          [
+            "bizethics",
+            211
+          ]
+        ]
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0158:01",
+          "document_id": "bizethics",
+          "page": 158,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.6691,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nOSHA and related regulations give employees several important rights, including the right to make a confidential complaint with OSHA that might result in an inspection of the workplace, to obtain information about the hazards of the workplace and ways to avoid harm, to obtain and review documentation of work-related illnesses and injuries at the job site, to obtain copies of tests done to measure workplace hazards, and protection against any employer sanctions as a consequence of complaining to OSHA about workplace conditions or hazards.6 A worker who believes his or her OSHA rights are being violated can make an anonymous report. OSHA will then establish whether there are reasonable grounds for believing a violation exists. If so, OSHA will conduct an inspection of the workplace and report any findings to the employer and employee, or their representatives, including any steps needed to correct safety and health issues."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0098:01",
+          "document_id": "bizlaw",
+          "page": 98,
+          "chapter": 9,
+          "section": "Health and Safety",
+          "score": 0.6308,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Health and Safety\nWorkers have the right to be safe at work, and companies have responsibilities to employees in the event that they are harmed while undertaking work on behalf of the employer. The Occupational Safety and Health Act, passed in 1970, is the main legislative action that governs health and safety in the workplace. The Act established the Occupational Safety and Health Administration (OSHA), which is a federal agency whose role is to “assure safe and healthy working conditions for working men and women by setting and enforcing standards and by providing training, outreach, education and assistance.” Private employers and federal government agencies are all covered under OSHA protection, although the self-employed and workers at state and local governments in most states are not covered. OSHA has adopted thousands of regulations to enforce the Occupational Safety and Health Act. It imposes a number of record-keeping and reporting requirements on private employers."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0211:06",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": "Whistleblowing: Risks and Rewards",
+          "score": 0.6192,
+          "page_match": "alt_valid",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Whistleblowing: Risks and Rewards\nUnder many federal laws, an employer cannot retaliate by firing, demoting, or taking any other adverse action against workers who report injuries, concerns, or other protected activity. One of the first laws with a specific whistleblower protection provision was the Occupational Safety and Health Act of 1970. Since passage of that law, Congress has expanded whistleblower authority to protect workers who report violations of more than"
+        }
+      ]
+    },
+    {
+      "question_id": "d05",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "C",
+      "question": "What protection do workers have against employer punishment if they complain to the workplace safety agency about hazards?",
+      "filter_applied": {
+        "document_id": "bizethics"
+      },
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 158,
+        "alt_valid_pages": [
+          [
+            "bizethics",
+            211
+          ]
+        ]
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0158:01",
+          "document_id": "bizethics",
+          "page": 158,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.6691,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nOSHA and related regulations give employees several important rights, including the right to make a confidential complaint with OSHA that might result in an inspection of the workplace, to obtain information about the hazards of the workplace and ways to avoid harm, to obtain and review documentation of work-related illnesses and injuries at the job site, to obtain copies of tests done to measure workplace hazards, and protection against any employer sanctions as a consequence of complaining to OSHA about workplace conditions or hazards.6 A worker who believes his or her OSHA rights are being violated can make an anonymous report. OSHA will then establish whether there are reasonable grounds for believing a violation exists. If so, OSHA will conduct an inspection of the workplace and report any findings to the employer and employee, or their representatives, including any steps needed to correct safety and health issues."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0211:06",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": "Whistleblowing: Risks and Rewards",
+          "score": 0.6192,
+          "page_match": "alt_valid",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Whistleblowing: Risks and Rewards\nUnder many federal laws, an employer cannot retaliate by firing, demoting, or taking any other adverse action against workers who report injuries, concerns, or other protected activity. One of the first laws with a specific whistleblower protection provision was the Occupational Safety and Health Act of 1970. Since passage of that law, Congress has expanded whistleblower authority to protect workers who report violations of more than"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0159:01",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.6176,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nThere can also be significant civil liability exposure and public relations damage, as well as worker compensation payments and adverse media coverage, making an unsafe workplace a very expensive risk on multiple levels.\nLINK TO LEARNING\nRead this OSHA Fact Sheet about fines and penalties (https://openstax.org/l/53OSHA) to learn more."
+        }
+      ]
+    },
+    {
+      "question_id": "d06",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "A",
+      "question": "When a coworker rather than a supervisor harasses someone, at what point does the company become liable?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 159,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0159:04",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6929,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "uid pro quo) or through actions at a broader more systemic level that create a “hostile working environment.” Sexual harassment includes unwelcome touching, requests for sexual favors, any other verbal or physical harassment of a sexual nature, offensive remarks based on a person’s sex, and off-color jokes. The harasser can be the victim’s supervisor (which creates company liability the first time it happens) or a peer coworker (which usually creates liability after the second time it happens, assuming the company had notice of the first occurrence). It can even be someone who is not an employee, such as a client or customer, and the law applies to men and women. Thus, the victim and the har"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0159:05",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6784,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "er, and the law applies to men and women. Thus, the victim and the harasser both can be either a woman or a man, and offenses include both opposite-sex and same-sex harassment. Although the law does not prohibit mild teasing, offhand comments, or isolated incidents that are not serious, harassment does become illegal when, according to the law, it is so frequent “that it creates a hostile or offensive work environment or when it is so severe that it results in an adverse employment decision (such as the victim being fired or demoted).”12 It is management’s responsibility to prevent harassment through education, training, and enforcement of a policy against it, and failure to do so will resul"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizethics:p0204:01",
+          "document_id": "bizethics",
+          "page": 204,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6608,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "years of sexual predation by powerful men in Hollywood and Washington, DC, as well as across workplaces of all kinds, including in sports and the arts. A victim of sexual harassment can be a man or a woman, and/or the same sex as the harasser. The harasser can be a supervisor, coworker, other employee, officer/director, intern, consultant, or nonemployee. Whatever the situation, harassing and threatening behavior is wrong (and sometimes criminal) and should always be reported. 7.4 Financial Integrity Learning Objectives By the end of this section, you will be able to: • Describe an employee’s responsibilities to the employer in financial matters • Define insider trading • Discuss bribery and"
+        }
+      ]
+    },
+    {
+      "question_id": "d06",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "B",
+      "question": "When a coworker rather than a supervisor harasses someone, at what point does the company become liable?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 159,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0159:04",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": "A Workplace Free of Harassment",
+          "score": 0.7542,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "A Workplace Free of Harassment\nThe harasser can be the victim’s supervisor (which creates company liability the first time it happens) or a peer coworker (which usually creates liability after the second time it happens, assuming the company had notice of the first occurrence). It can even be someone who is not an employee, such as a client or customer, and the law applies to men and women. Thus, the victim and the harasser both can be either a woman or a man, and offenses include both opposite-sex and same-sex harassment."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0159:05",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": "A Workplace Free of Harassment",
+          "score": 0.6724,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "A Workplace Free of Harassment\nAlthough the law does not prohibit mild teasing, offhand comments, or isolated incidents that are not serious, harassment does become illegal when, according to the law, it is so frequent “that it creates a hostile or offensive work environment or when it is so severe that it results in an adverse employment decision (such as the victim being fired or demoted).”12 It is management’s responsibility to prevent harassment through education, training, and enforcement of a policy against it, and failure to do so will result in legal liability for the company.\nTwo relatively recent examples of workplace environments that descended into the worst excesses of sexist and other inappropriate behavior occurred at American Apparel and Uber. In both cases, principal leaders were mostly men who engaged in ruthless, no-holds-barred management practices that benefitted only those subordinates who most resembled the leaders themselves. Such environments may thrive for a while, but the"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0204:01",
+          "document_id": "bizethics",
+          "page": 204,
+          "chapter": 7,
+          "section": "Codes of Conduct > Sample Code of Conduct",
+          "score": 0.6354,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Codes of Conduct > Sample Code of Conduct\nWe are also witnessing an increased level of public awareness about harassment in the workplace, particularly because of the #MeToo movement that followed revelations in 2017 and 2018 of years of sexual predation by powerful men in Hollywood and Washington, DC, as well as across workplaces of all kinds, including in sports and the arts. A victim of sexual harassment can be a man or a woman, and/or the same sex as the harasser. The harasser can be a supervisor, coworker, other employee, officer/director, intern, consultant, or nonemployee. Whatever the situation, harassing and threatening behavior is wrong (and sometimes criminal) and should always be reported."
+        }
+      ]
+    },
+    {
+      "question_id": "d06",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "C",
+      "question": "When a coworker rather than a supervisor harasses someone, at what point does the company become liable?",
+      "filter_applied": {
+        "document_id": "bizethics",
+        "chapter": 6
+      },
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 159,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0159:04",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": "A Workplace Free of Harassment",
+          "score": 0.7542,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "A Workplace Free of Harassment\nThe harasser can be the victim’s supervisor (which creates company liability the first time it happens) or a peer coworker (which usually creates liability after the second time it happens, assuming the company had notice of the first occurrence). It can even be someone who is not an employee, such as a client or customer, and the law applies to men and women. Thus, the victim and the harasser both can be either a woman or a man, and offenses include both opposite-sex and same-sex harassment."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0159:05",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": "A Workplace Free of Harassment",
+          "score": 0.6724,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "A Workplace Free of Harassment\nAlthough the law does not prohibit mild teasing, offhand comments, or isolated incidents that are not serious, harassment does become illegal when, according to the law, it is so frequent “that it creates a hostile or offensive work environment or when it is so severe that it results in an adverse employment decision (such as the victim being fired or demoted).”12 It is management’s responsibility to prevent harassment through education, training, and enforcement of a policy against it, and failure to do so will result in legal liability for the company.\nTwo relatively recent examples of workplace environments that descended into the worst excesses of sexist and other inappropriate behavior occurred at American Apparel and Uber. In both cases, principal leaders were mostly men who engaged in ruthless, no-holds-barred management practices that benefitted only those subordinates who most resembled the leaders themselves. Such environments may thrive for a while, but the"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0160:02",
+          "document_id": "bizethics",
+          "page": 160,
+          "chapter": 6,
+          "section": "A Workplace Free of Harassment",
+          "score": 0.6161,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "A Workplace Free of Harassment\nThe workplace harassment problem has continued for many decades despite the EEOC’s enforcement efforts; it remains to be seen whether new public scrutiny will prompt a permanent change in the workplace. The Ford Motor Company serves as a relevant example. Decades after Ford tried to address sexual harassment at two Chicago-area assembly plants, the abuse at the plants evidently continues. According to legal action filed with the EEOC in the early 1990s, conditions for women working at some Ford auto assembly plants were hostile. Female employees alleged they were groped, that men pressed against them and simulated sex acts, and that men even masturbated in front of them. They further asserted that men would routinely make crude comments about the figures of female coworkers, and graffiti depictions of penises were everywhere—carved into tables, spray painted onto floors, and scribbled on walls."
+        }
+      ]
+    },
+    {
+      "question_id": "d07",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "A",
+      "question": "Before an employee takes suspected wrongdoing by the employer to a government agency, which step should they usually try first?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 211,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0211:05",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": null,
+          "score": 0.7717,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "ng to do the right thing. The employee should usually try internal reporting channels first, to disclose the problem to management before going public. Sometimes workers mistakenly identify something as wrongdoing that was not wrongdoing after all. Internal reporting gives management a chance to start an investigation and attempt to rectify the situation. The employee who goes to the government should also have some kind of hard evidence that wrongful actions have occurred; the violation should be serious, and blowing the whistle should have some likelihood of stopping the wrongful act. Under many federal laws, an employer cannot retaliate by firing, demoting, or taking any other adverse act"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0181:04",
+          "document_id": "bizethics",
+          "page": 181,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6286,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "ameras at all due to privacy issues; others might want to use them without notifying employees or putting up signs because they do not want to tip off the suspects or deal with the negative reaction of the workforce (although that brings up invasion of privacy issues). You are weighing the pros of catching the thieves against the possible loss of other employees’ trust. Critical Thinking • What issues must you confront as you decide whether you will take the recommendation of your assistant managers? • What, ultimately, will you do? Explain your decision. Drug Testing in the Workplace Key issues that arise about a drug testing or monitoring program begin with whether an employer wants or nee"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizethics:p0211:04",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6222,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "ant ramifications. However, most employees do not want to cover up unethical or illegal conduct, nor should they. When should employees decide to blow the whistle on their boss or company? Ethicists say it should be done with an appropriate motive—to get the company to comply with the law or to protect potential victims—and not to get revenge on a boss at whom you are angry. Of course, even if an employee has a personal revenge motive, if the company actively is breaking the law, it is still important that the wrongdoing be reported. In any case, knowing when and how to blow the whistle is a challenge for an employee wanting to do the right thing. The employee should usually try internal rep"
+        }
+      ]
+    },
+    {
+      "question_id": "d07",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "B",
+      "question": "Before an employee takes suspected wrongdoing by the employer to a government agency, which step should they usually try first?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 211,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0211:05",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": "Whistleblowing: Risks and Rewards",
+          "score": 0.7077,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Whistleblowing: Risks and Rewards\nThe employee should usually try internal reporting channels first, to disclose the problem to management before going public. Sometimes workers mistakenly identify something as wrongdoing that was not wrongdoing after all. Internal reporting gives management a chance to start an investigation and attempt to rectify the situation. The employee who goes to the government should also have some kind of hard evidence that wrongful actions have occurred; the violation should be serious, and blowing the whistle should have some likelihood of stopping the wrongful act."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0206:04",
+          "document_id": "bizethics",
+          "page": 206,
+          "chapter": 7,
+          "section": "Bribery and the Foreign Corrupt Practices Act",
+          "score": 0.6332,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Bribery and the Foreign Corrupt Practices Act\nWhen in doubt about whether the size or value of a gift renders it impossible for an employee to accept it, workers should be advised to check with the appropriate officer or department within their company. Be it an “ethics hotline” or simply the human resources department, wise firms provide an easy protocol for employees to follow in determining what falls within and without the protocols for accepting gifts."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0182:01",
+          "document_id": "bizethics",
+          "page": 182,
+          "chapter": 6,
+          "section": "Drug Testing in the Workplace",
+          "score": 0.6255,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Drug Testing in the Workplace\nChallenging a drug test is difficult because tests are considered highly accurate. An applicant or employee can refuse to take the test, but that often means not being hired or losing the job, assuming the worker is an employee at will. The concept of employment at will affirms that either the employee or the employer may dissolve an employment arrangement at will (i.e., without cause and at any time unless an employment contract is in effect that stipulates differently). Most workers are considered employees at will because neither the employer nor employee is obligated to the other; the worker can quit or be fired at any time for any reason because there is no contractual obligation. In some states, the employee risks not only job loss but also the denial of unemployment benefits if fired for refusing to take a drug test."
+        }
+      ]
+    },
+    {
+      "question_id": "d07",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "C",
+      "question": "Before an employee takes suspected wrongdoing by the employer to a government agency, which step should they usually try first?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 211,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0211:05",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": "Whistleblowing: Risks and Rewards",
+          "score": 0.7077,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Whistleblowing: Risks and Rewards\nThe employee should usually try internal reporting channels first, to disclose the problem to management before going public. Sometimes workers mistakenly identify something as wrongdoing that was not wrongdoing after all. Internal reporting gives management a chance to start an investigation and attempt to rectify the situation. The employee who goes to the government should also have some kind of hard evidence that wrongful actions have occurred; the violation should be serious, and blowing the whistle should have some likelihood of stopping the wrongful act."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0206:04",
+          "document_id": "bizethics",
+          "page": 206,
+          "chapter": 7,
+          "section": "Bribery and the Foreign Corrupt Practices Act",
+          "score": 0.6332,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Bribery and the Foreign Corrupt Practices Act\nWhen in doubt about whether the size or value of a gift renders it impossible for an employee to accept it, workers should be advised to check with the appropriate officer or department within their company. Be it an “ethics hotline” or simply the human resources department, wise firms provide an easy protocol for employees to follow in determining what falls within and without the protocols for accepting gifts."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0182:01",
+          "document_id": "bizethics",
+          "page": 182,
+          "chapter": 6,
+          "section": "Drug Testing in the Workplace",
+          "score": 0.6255,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Drug Testing in the Workplace\nChallenging a drug test is difficult because tests are considered highly accurate. An applicant or employee can refuse to take the test, but that often means not being hired or losing the job, assuming the worker is an employee at will. The concept of employment at will affirms that either the employee or the employer may dissolve an employment arrangement at will (i.e., without cause and at any time unless an employment contract is in effect that stipulates differently). Most workers are considered employees at will because neither the employer nor employee is obligated to the other; the worker can quit or be fired at any time for any reason because there is no contractual obligation. In some states, the employee risks not only job loss but also the denial of unemployment benefits if fired for refusing to take a drug test."
+        }
+      ]
+    },
+    {
+      "question_id": "d08",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "A",
+      "question": "In California, can an employer enforce an agreement that stops a former employee from working elsewhere after leaving?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 195,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0195:00",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": null,
+          "score": 0.7524,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "employed, that duty ceases upon termination of employment.12 In other words, an employee does not “belong” to a company forever. In California, therefore, a non-compete arrangement that limits employment after leaving the employer is now unenforceable. Does this law reflect the approach that most states will now take? A California company may still legally prohibit its employees from moonlighting during the term of their employment, particularly for a competitor. CASES FROM THE REAL WORLD Non-Compete Agreements After an investigation by then–New York attorney general Eric Schneiderman, fast-food franchisor Jimmy John’s announced in 2016 that it would not enforce non-compete agreements signed"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0195:04",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6911,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "s possess unique, sensitive information about their former employer? Employers may also insert a nonsolicitation clause, which protects a business from an employee who leaves for another job and then attempts to lure customers or former colleagues into following. Though these clauses have limitations, they can be effective tools to protect an employer’s interest in retaining its employees and customers. However, they are particularly difficult for employees to comply with in relatively closed markets. Sample language for all the clauses we have discussed is found in Figure 7.4."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizethics:p0195:01",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6669,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "ounced in 2016 that it would not enforce non-compete agreements signed by low-wage employees that prohibited them from working at other sandwich shops, and it agreed to stop using the agreements in the future. Jimmy John’s non-compete agreement had prohibited all workers, regardless of position, from working during their employment and for two years after at any other business that sold “submarine, hero-type, deli-style, pita, and/or wrapped or rolled sandwiches” in a geographic area within two miles of any Jimmy John’s shop anywhere in the United States.13 Schneiderman said of the agreements, “They limit mobility and opportunity for vulnerable workers and bully them into staying with the th"
+        }
+      ]
+    },
+    {
+      "question_id": "d08",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "B",
+      "question": "In California, can an employer enforce an agreement that stops a former employee from working elsewhere after leaving?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 195,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0195:00",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": "Confidentiality",
+          "score": 0.7485,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Confidentiality\nemployed, that duty ceases upon termination of employment.12 In other words, an employee does not “belong” to a company forever. In California, therefore, a non-compete arrangement that limits employment after leaving the employer is now unenforceable. Does this law reflect the approach that most states will now take? A California company may still legally prohibit its employees from moonlighting during the term of their employment, particularly for a competitor.\nCASES FROM THE REAL WORLD\nNon-Compete Agreements"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0195:04",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": "Confidentiality > Critical Thinking",
+          "score": 0.6648,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Confidentiality > Critical Thinking\nEmployers may also insert a nonsolicitation clause, which protects a business from an employee who leaves for another job and then attempts to lure customers or former colleagues into following. Though these clauses have limitations, they can be effective tools to protect an employer’s interest in retaining its employees and customers. However, they are particularly difficult for employees to comply with in relatively closed markets. Sample language for all the clauses we have discussed is found in Figure 7.4."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0195:01",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": "Confidentiality",
+          "score": 0.654,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Confidentiality\nAfter an investigation by then–New York attorney general Eric Schneiderman, fast-food franchisor Jimmy John’s announced in 2016 that it would not enforce non-compete agreements signed by low-wage employees that prohibited them from working at other sandwich shops, and it agreed to stop using the agreements in the future. Jimmy John’s non-compete agreement had prohibited all workers, regardless of position, from working during their employment and for two years after at any other business that sold “submarine, hero-type, deli-style, pita, and/or wrapped or rolled sandwiches” in a geographic area within two miles of any Jimmy John’s shop anywhere in the United States.13"
+        }
+      ]
+    },
+    {
+      "question_id": "d08",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "C",
+      "question": "In California, can an employer enforce an agreement that stops a former employee from working elsewhere after leaving?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 195,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0195:00",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": "Confidentiality",
+          "score": 0.7485,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Confidentiality\nemployed, that duty ceases upon termination of employment.12 In other words, an employee does not “belong” to a company forever. In California, therefore, a non-compete arrangement that limits employment after leaving the employer is now unenforceable. Does this law reflect the approach that most states will now take? A California company may still legally prohibit its employees from moonlighting during the term of their employment, particularly for a competitor.\nCASES FROM THE REAL WORLD\nNon-Compete Agreements"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0195:04",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": "Confidentiality > Critical Thinking",
+          "score": 0.6648,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Confidentiality > Critical Thinking\nEmployers may also insert a nonsolicitation clause, which protects a business from an employee who leaves for another job and then attempts to lure customers or former colleagues into following. Though these clauses have limitations, they can be effective tools to protect an employer’s interest in retaining its employees and customers. However, they are particularly difficult for employees to comply with in relatively closed markets. Sample language for all the clauses we have discussed is found in Figure 7.4."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0195:01",
+          "document_id": "bizethics",
+          "page": 195,
+          "chapter": 7,
+          "section": "Confidentiality",
+          "score": 0.654,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Confidentiality\nAfter an investigation by then–New York attorney general Eric Schneiderman, fast-food franchisor Jimmy John’s announced in 2016 that it would not enforce non-compete agreements signed by low-wage employees that prohibited them from working at other sandwich shops, and it agreed to stop using the agreements in the future. Jimmy John’s non-compete agreement had prohibited all workers, regardless of position, from working during their employment and for two years after at any other business that sold “submarine, hero-type, deli-style, pita, and/or wrapped or rolled sandwiches” in a geographic area within two miles of any Jimmy John’s shop anywhere in the United States.13"
+        }
+      ]
+    },
+    {
+      "question_id": "d09",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "A",
+      "question": "What kind of damages are normally awarded when someone relied on a broken promise that lacked consideration, and which kind is usually unavailable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 81,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizlaw:p0081:01",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": null,
+          "score": 0.7549,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "include: • A legal relationship existed between the parties. • A promise was made. • There was reliance on the promise that caused one party to act before any real consideration was exchanged. • A substantial and measurable detriment occurred as a result of the failure to perform on the contract. • An unconscionable result, or gross injustice, resulted from the broken promise. If it is found that these elements are satisfied and that the doctrine of estoppel is applicable, then the court will issue the appropriate damages in the form of reliance damages to restore the aggrieved party to the position they were in prior to the broken promise. Expectation damages are not usually available if pr"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizlaw:p0081:04",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6736,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": " broken lease, moving costs, difference in the rental costs, cost of breaking the new lease, if necessary, etc.) Following reimbursement of his costs, Bob will be returned to the same position he was in prior to the broken promise. However, the company will not likely be required to reopen the role for him or give him the job, as originally anticipated. Also, he will not likely be awarded any damages for the job that he turned down with We are the Best, LLC, as expectation damages are not usually available. The doctrines of consideration and promissory estoppel are essential to an understanding of how contracts are formed and enforced in the United States. 7.2 Capacity and Legality For a con"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizlaw:p0081:02",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6203,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "he broken promise. Expectation damages are not usually available if promissory estoppel is being claimed. An example of how this principle would apply is: After a bidding war for his services, Bob turns down a job offer with We are the Best, LLC in Miami, Florida (where he lives), and accepts a dream job offer from MegaCorp Co. in San Francisco, California. The offer contains a specific start date, compensation terms, benefits outline, and more. However, it does not include relocation expenses or provisions. The company is aware of his plans to move across the country for the sole purpose of taking this dream role. Bob breaks his Miami lease with penalty and spends approximately $13,000 in m"
+        }
+      ]
+    },
+    {
+      "question_id": "d09",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "B",
+      "question": "What kind of damages are normally awarded when someone relied on a broken promise that lacked consideration, and which kind is usually unavailable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 81,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0081:01",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": "Consideration and Promissory Estoppel > Promissory Estoppel",
+          "score": 0.6875,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Consideration and Promissory Estoppel > Promissory Estoppel\nIf it is found that these elements are satisfied and that the doctrine of estoppel is applicable, then the court will issue the appropriate damages in the form of reliance damages to restore the aggrieved party to the position they were in prior to the broken promise. Expectation damages are not usually available if promissory estoppel is being claimed.\nAn example of how this principle would apply is:"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0081:03",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": "Consideration and Promissory Estoppel > Promissory Estoppel",
+          "score": 0.6404,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Consideration and Promissory Estoppel > Promissory Estoppel\nIf Bob brings a promissory estoppel suit, he will likely be entitled to all of the costs that he incurred while anticipating the start of the promised role (i.e., penalty for the broken lease, moving costs, difference in the rental costs, cost of breaking the new lease, if necessary, etc.) Following reimbursement of his costs, Bob will be returned to the same position he was in prior to the broken promise. However, the company will not likely be required to reopen the role for him or give him the job, as originally anticipated. Also, he will not likely be awarded any damages for the job that he turned down with We are the Best, LLC, as expectation damages are not usually available.\nThe doctrines of consideration and promissory estoppel are essential to an understanding of how contracts are formed and enforced in the United States."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0081:00",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": "Consideration and Promissory Estoppel > Promissory Estoppel",
+          "score": 0.6337,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Consideration and Promissory Estoppel > Promissory Estoppel\nThe promissory estoppel doctrine is an exception to the requirement of consideration for contracts. Promissory estoppel is triggered when one party acts on the other party’s promise. In cases where it is triggered, there is harm or severe injustice to the party who acted because they relied on the other party’s broken promise.\nThe doctrine of promissory estoppel allows aggrieved parties to pursue justice or fairness for the performance of a contract in court, or other equitable remedies, even in the absence of any consideration. Its legal application may vary from state to state, but the basic elements include:\n• A legal relationship existed between the parties.\n• A promise was made.\n• There was reliance on the promise that caused one party to act before any real consideration was exchanged.\n• A substantial and measurable detriment occurred as a result of the failure to perform on the contract.\n• An unconscionable result, or gross injustice, resulted from the broken promise."
+        }
+      ]
+    },
+    {
+      "question_id": "d09",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "C",
+      "question": "What kind of damages are normally awarded when someone relied on a broken promise that lacked consideration, and which kind is usually unavailable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 81,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0081:01",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": "Consideration and Promissory Estoppel > Promissory Estoppel",
+          "score": 0.6875,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Consideration and Promissory Estoppel > Promissory Estoppel\nIf it is found that these elements are satisfied and that the doctrine of estoppel is applicable, then the court will issue the appropriate damages in the form of reliance damages to restore the aggrieved party to the position they were in prior to the broken promise. Expectation damages are not usually available if promissory estoppel is being claimed.\nAn example of how this principle would apply is:"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0081:03",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": "Consideration and Promissory Estoppel > Promissory Estoppel",
+          "score": 0.6404,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Consideration and Promissory Estoppel > Promissory Estoppel\nIf Bob brings a promissory estoppel suit, he will likely be entitled to all of the costs that he incurred while anticipating the start of the promised role (i.e., penalty for the broken lease, moving costs, difference in the rental costs, cost of breaking the new lease, if necessary, etc.) Following reimbursement of his costs, Bob will be returned to the same position he was in prior to the broken promise. However, the company will not likely be required to reopen the role for him or give him the job, as originally anticipated. Also, he will not likely be awarded any damages for the job that he turned down with We are the Best, LLC, as expectation damages are not usually available.\nThe doctrines of consideration and promissory estoppel are essential to an understanding of how contracts are formed and enforced in the United States."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0081:00",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": "Consideration and Promissory Estoppel > Promissory Estoppel",
+          "score": 0.6337,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Consideration and Promissory Estoppel > Promissory Estoppel\nThe promissory estoppel doctrine is an exception to the requirement of consideration for contracts. Promissory estoppel is triggered when one party acts on the other party’s promise. In cases where it is triggered, there is harm or severe injustice to the party who acted because they relied on the other party’s broken promise.\nThe doctrine of promissory estoppel allows aggrieved parties to pursue justice or fairness for the performance of a contract in court, or other equitable remedies, even in the absence of any consideration. Its legal application may vary from state to state, but the basic elements include:\n• A legal relationship existed between the parties.\n• A promise was made.\n• There was reliance on the promise that caused one party to act before any real consideration was exchanged.\n• A substantial and measurable detriment occurred as a result of the failure to perform on the contract.\n• An unconscionable result, or gross injustice, resulted from the broken promise."
+        }
+      ]
+    },
+    {
+      "question_id": "d10",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "A",
+      "question": "Can someone under 18 who signed a contract cancel it, and are there contracts they cannot cancel?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 82,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizlaw:p0082:00",
+          "document_id": "bizlaw",
+          "page": 82,
+          "chapter": 7,
+          "section": null,
+          "score": 0.7644,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Minors Have No Capacity to Contract In most states, minors under the age of 18 lack the capacity to make a contract and may therefore either honor an agreement or void the contract. However, there are a few exceptions to this rule. In most states, a contract for necessities (i.e. food and clothing) may not be voided. Also, in most states, the contract can no longer be voided when the minor turns 18. Mary, 16, an athlete, signs a long-term endorsement deal with a well-known brand and is compensated for several years. At age 20, she decides she wants to take a better endorsement deal, so she tries to void the agreement on the grounds that it was made when she was a minor and that she lacked ca"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizlaw:p0081:05",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6256,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "and enforced in the United States. 7.2 Capacity and Legality For a contract to be legally binding, the parties entering into the contract must have the capacity to do so. As a legal matter, there are certain classes of people who are presumed to have no capacity to contract. These include legal minors, the mentally ill, and those who are intoxicated. If people meeting these criteria enter into a contract, the agreement is considered voidable. If a contract is voidable, then the person who lacked capacity has the choice to either end the contract or continue with it as agreed upon. This design is meant to protect the party lacking capacity. Following are some examples of the application of th"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizlaw:p0082:01",
+          "document_id": "bizlaw",
+          "page": 82,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6212,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "e grounds that it was made when she was a minor and that she lacked capacity at that time. Mary will not likely succeed in having her agreement voided, as she has passed the period of incapacity. Mental Incapacity If a person lacks the mental capacity to enter a contract, then either he or she, or his or her legal guardian, may void it, except in cases where the contract involved necessities. In most states, mental capacity is measured against the “cognitive standard” of whether the party understood its meaning and effect. Mr. Williams contracted to sell a patent. Later, however, he claimed that he lacked capacity to enter the agreement. He, therefore, sought to have the contract voided. Wil"
+        }
+      ]
+    },
+    {
+      "question_id": "d10",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "B",
+      "question": "Can someone under 18 who signed a contract cancel it, and are there contracts they cannot cancel?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 82,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0082:00",
+          "document_id": "bizlaw",
+          "page": 82,
+          "chapter": 7,
+          "section": "Minors Have No Capacity to Contract",
+          "score": 0.756,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Minors Have No Capacity to Contract\nIn most states, minors under the age of 18 lack the capacity to make a contract and may therefore either honor an agreement or void the contract. However, there are a few exceptions to this rule. In most states, a contract for necessities (i.e. food and clothing) may not be voided. Also, in most states, the contract can no longer be voided when the minor turns 18.\nMary, 16, an athlete, signs a long-term endorsement deal with a well-known brand and is compensated for several years. At age 20, she decides she wants to take a better endorsement deal, so she tries to void the agreement on the grounds that it was made when she was a minor and that she lacked capacity at that time. Mary will not likely succeed in having her agreement voided, as she has passed the period of incapacity."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0081:04",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": "7.2 Capacity and Legality",
+          "score": 0.6364,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "7.2 Capacity and Legality\nFor a contract to be legally binding, the parties entering into the contract must have the capacity to do so. As a legal matter, there are certain classes of people who are presumed to have no capacity to contract. These include legal minors, the mentally ill, and those who are intoxicated. If people meeting these criteria enter into a contract, the agreement is considered voidable. If a contract is voidable, then the person who lacked capacity has the choice to either end the contract or continue with it as agreed upon. This design is meant to protect the party lacking capacity.\nFollowing are some examples of the application of these rules."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0080:01",
+          "document_id": "bizlaw",
+          "page": 80,
+          "chapter": 7,
+          "section": "Contract Law 7",
+          "score": 0.6256,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Contract Law 7\nCapacity to contract is the next element required for a valid agreement. The law presumes that anyone entering a contract has the legal capacity to do so. Minors are generally excused from contractual responsibility, as are mentally incompetent and drugged or drunk individuals.\nFinally, legality is the last element considered. Parties entering into contracts that involve illegal conduct may not expect judicial relief to have that contract enforced. This theory has also been applied to conduct that would be considered in opposition to public policy."
+        }
+      ]
+    },
+    {
+      "question_id": "d10",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "C",
+      "question": "Can someone under 18 who signed a contract cancel it, and are there contracts they cannot cancel?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 82,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0082:00",
+          "document_id": "bizlaw",
+          "page": 82,
+          "chapter": 7,
+          "section": "Minors Have No Capacity to Contract",
+          "score": 0.756,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Minors Have No Capacity to Contract\nIn most states, minors under the age of 18 lack the capacity to make a contract and may therefore either honor an agreement or void the contract. However, there are a few exceptions to this rule. In most states, a contract for necessities (i.e. food and clothing) may not be voided. Also, in most states, the contract can no longer be voided when the minor turns 18.\nMary, 16, an athlete, signs a long-term endorsement deal with a well-known brand and is compensated for several years. At age 20, she decides she wants to take a better endorsement deal, so she tries to void the agreement on the grounds that it was made when she was a minor and that she lacked capacity at that time. Mary will not likely succeed in having her agreement voided, as she has passed the period of incapacity."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0081:04",
+          "document_id": "bizlaw",
+          "page": 81,
+          "chapter": 7,
+          "section": "7.2 Capacity and Legality",
+          "score": 0.6364,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "7.2 Capacity and Legality\nFor a contract to be legally binding, the parties entering into the contract must have the capacity to do so. As a legal matter, there are certain classes of people who are presumed to have no capacity to contract. These include legal minors, the mentally ill, and those who are intoxicated. If people meeting these criteria enter into a contract, the agreement is considered voidable. If a contract is voidable, then the person who lacked capacity has the choice to either end the contract or continue with it as agreed upon. This design is meant to protect the party lacking capacity.\nFollowing are some examples of the application of these rules."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0080:01",
+          "document_id": "bizlaw",
+          "page": 80,
+          "chapter": 7,
+          "section": "Contract Law 7",
+          "score": 0.6256,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Contract Law 7\nCapacity to contract is the next element required for a valid agreement. The law presumes that anyone entering a contract has the legal capacity to do so. Minors are generally excused from contractual responsibility, as are mentally incompetent and drugged or drunk individuals.\nFinally, legality is the last element considered. Parties entering into contracts that involve illegal conduct may not expect judicial relief to have that contract enforced. This theory has also been applied to conduct that would be considered in opposition to public policy."
+        }
+      ]
+    },
+    {
+      "question_id": "d11",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "A",
+      "question": "How much unpaid leave may eligible workers take for family or medical emergencies, and which employers does that law cover?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 100,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizlaw:p0100:00",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": null,
+          "score": 0.7694,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "professional employees, and outside salespersons. Family and Medical Leave Act The Family and Medical Leave Act (FMLA), enacted in 1993, guarantees all eligible workers up to 12 weeks of unpaid leave during any 12-month period for family and medical emergencies. The FMLA applies to all public and private employers with 50 or more employees, covers employees who have worked for the employer for at least one year, and applies to employees who have worked at least 25 hours a week for each of 12 months prior to the leave. The events that qualify workers for leave are: • The birth of a child • The adoption of a child • The placement of a foster child in the employee’s care • The care of a serious"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizlaw:p0100:02",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6039,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "at cover workers who are terminated or who lose their employment. These are summarized in the following table. Regulation Description Consolidated Omnibus Budget Reconciliation Act (COBRA) Mandates that employees who are terminated must be provided with the opportunity to continue to participate in group health insurance, so long as they agree to pay the group rate premium. The employer is required to notify employees of their COBRA rights. Employee Retirement Income Security Act (ERISA) This Act covers any pension plan offered by employers to their workers, and is designed to prevent abuses and fraudulent use of those plans. Under the terms of ERISA, employers are required to keep certain r"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizethics:p0157:01",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6036,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "s to take action. The Worker Adjustment and Retraining Notification (WARN) Act of 1989 has now been in effect for almost three decades, protecting workers and their families (as well as their communities) by mandating that employers provide sixty days’ advance notice of mass layoffs and plant closings (Figure 6.2). This law was enacted precisely because companies were not behaving ethically. Figure 6.2 The WARN law mandates advance notice of mass layoffs to workers so that they can adequately prepare for such an event. (attribution: Copyright Rice University, OpenStax, under CC BY NC-SA 4.0 license) A report by the Cornell University Institute of Labor Relations indicated that, prior to pass"
+        }
+      ]
+    },
+    {
+      "question_id": "d11",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "B",
+      "question": "How much unpaid leave may eligible workers take for family or medical emergencies, and which employers does that law cover?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 100,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0100:01",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": "Family and Medical Leave Act",
+          "score": 0.7726,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Family and Medical Leave Act\nThe Family and Medical Leave Act (FMLA), enacted in 1993, guarantees all eligible workers up to 12 weeks of unpaid leave during any 12-month period for family and medical emergencies. The FMLA applies to all public and private employers with 50 or more employees, covers employees who have worked for the employer for at least one year, and applies to employees who have worked at least 25 hours a week for each of 12 months prior to the leave. The events that qualify workers for leave are:\n• The birth of a child\n• The adoption of a child\n• The placement of a foster child in the employee’s care\n• The care of a seriously ill spouse, parent, or child\n• Any serious health condition that prevents the worker from being able to perform any of the essential functions of the job"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0100:02",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": "Family and Medical Leave Act",
+          "score": 0.6076,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Family and Medical Leave Act\nOnce the employee returns to work, he or she must be restored to the same or equivalent position. Social Security benefits also provide benefits to certain employees and their dependents. The types of benefits that fall under Social Security regulations include disability benefits, Medicare benefits, survivors’ benefits, and retirement benefits."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0100:04",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": "Ending Employment > Regulation Description",
+          "score": 0.5952,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Ending Employment > Regulation Description\nConsolidated Omnibus Budget Reconciliation Act (COBRA)\nMandates that employees who are terminated must be provided with the opportunity to continue to participate in group health insurance, so long as they agree to pay the group rate premium. The employer is required to notify employees of their COBRA rights.\nEmployee Retirement Income\nSecurity Act (ERISA)\nThis Act covers any pension plan offered by employers to their workers, and is designed to prevent abuses and fraudulent use of those plans. Under the terms of ERISA, employers are required to keep certain records pertaining to the plans, and to report on those records at regular intervals. The Act also provides for vesting, which occurs when an employee has a nonforfeitable right to receive pension benefits.\nUnemployment compensation"
+        }
+      ]
+    },
+    {
+      "question_id": "d11",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "C",
+      "question": "How much unpaid leave may eligible workers take for family or medical emergencies, and which employers does that law cover?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 100,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0100:01",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": "Family and Medical Leave Act",
+          "score": 0.7726,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Family and Medical Leave Act\nThe Family and Medical Leave Act (FMLA), enacted in 1993, guarantees all eligible workers up to 12 weeks of unpaid leave during any 12-month period for family and medical emergencies. The FMLA applies to all public and private employers with 50 or more employees, covers employees who have worked for the employer for at least one year, and applies to employees who have worked at least 25 hours a week for each of 12 months prior to the leave. The events that qualify workers for leave are:\n• The birth of a child\n• The adoption of a child\n• The placement of a foster child in the employee’s care\n• The care of a seriously ill spouse, parent, or child\n• Any serious health condition that prevents the worker from being able to perform any of the essential functions of the job"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0100:02",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": "Family and Medical Leave Act",
+          "score": 0.6076,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Family and Medical Leave Act\nOnce the employee returns to work, he or she must be restored to the same or equivalent position. Social Security benefits also provide benefits to certain employees and their dependents. The types of benefits that fall under Social Security regulations include disability benefits, Medicare benefits, survivors’ benefits, and retirement benefits."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0100:04",
+          "document_id": "bizlaw",
+          "page": 100,
+          "chapter": 9,
+          "section": "Ending Employment > Regulation Description",
+          "score": 0.5952,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Ending Employment > Regulation Description\nConsolidated Omnibus Budget Reconciliation Act (COBRA)\nMandates that employees who are terminated must be provided with the opportunity to continue to participate in group health insurance, so long as they agree to pay the group rate premium. The employer is required to notify employees of their COBRA rights.\nEmployee Retirement Income\nSecurity Act (ERISA)\nThis Act covers any pension plan offered by employers to their workers, and is designed to prevent abuses and fraudulent use of those plans. Under the terms of ERISA, employers are required to keep certain records pertaining to the plans, and to report on those records at regular intervals. The Act also provides for vesting, which occurs when an employee has a nonforfeitable right to receive pension benefits.\nUnemployment compensation"
+        }
+      ]
+    },
+    {
+      "question_id": "d12",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "A",
+      "question": "Which workers fall outside the federal workplace safety law's protection?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 98,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": false,
+      "page_hit_at_3": false,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0211:06",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": null,
+          "score": 0.5952,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": " cannot retaliate by firing, demoting, or taking any other adverse action against workers who report injuries, concerns, or other protected activity. One of the first laws with a specific whistleblower protection provision was the Occupational Safety and Health Act of 1970. Since passage of that law, Congress has expanded whistleblower authority to protect workers who report violations of more than"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0157:03",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": null,
+          "score": 0.5898,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "the workforce, we can hardly call that ethical leadership. Other management actions covered by WARN include outsourcing, automation, and artificial intelligence in the workplace. Arguably, a company has an ethical duty to notify workers who might be adversely affected even if the WARN law does not apply, demonstrating that the appropriate ethical standard for management often exceeds the minimum requirements of the law. Put another way, the law sometimes is often slow to keep up with ethical reflection on best management practices. Workplace Safety under the Occupational Safety and Health Act The primary federal law ensuring physical safety on the job is the Occupational Safety and Health Ac"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:phil:p0341:00",
+          "document_id": "phil",
+          "page": 341,
+          "chapter": 10,
+          "section": null,
+          "score": 0.5853,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "FIGURE 10.9 Safety helmets and other protective equipment are a common sight at construction sites today, but safety was not always a primary concern in the workplace. (credit: “SRR Construction Employees Reach 12-Year Milestone of Working Safe” by Savannah River Site/Flickr, CC BY 2.0) More recent legislation affords employees the right to lodge confidential complaints against their employer. Complaints may point to hazards in the workplace, work-related illnesses, or anything else that endangers employee health and safety. If concerns are verified, the company must correct these violations or face fines from the government. Cutting costs in manufacturing processes, while it theoretically s"
+        }
+      ]
+    },
+    {
+      "question_id": "d12",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "B",
+      "question": "Which workers fall outside the federal workplace safety law's protection?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 98,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": false,
+      "page_hit_at_3": false,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0157:04",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.6272,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nThe primary federal law ensuring physical safety on the job is the Occupational Safety and Health Act (OSHA), which was passed in 1970.5 The goal of the law is to ensure that employers provide a workplace environment free of risk to employees’ safety and health, such as mechanical or electrical dangers, toxic chemicals, severe heat or cold, unsanitary conditions, and dangerous equipment. OSHA also refers to the Occupational Safety and Health Administration, which operates as a division of the Department of Labor and oversees enforcement of the law. This act created the National Institute for Occupational Safety and Health (NIOSH), which serves as the research institute for OSHA and enunciates appropriate standards for safety and health on the job.\nEmployer obligations under OSHA include the duty to provide a safe workplace free of serious hazards, to identify and eliminate health and safety hazards (Figure 6.3), to inform employees of hazards present on the"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0211:06",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": "Whistleblowing: Risks and Rewards",
+          "score": 0.6048,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Whistleblowing: Risks and Rewards\nUnder many federal laws, an employer cannot retaliate by firing, demoting, or taking any other adverse action against workers who report injuries, concerns, or other protected activity. One of the first laws with a specific whistleblower protection provision was the Occupational Safety and Health Act of 1970. Since passage of that law, Congress has expanded whistleblower authority to protect workers who report violations of more than"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0159:00",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.5977,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nSamsung Guam in the wake of numerous worksite accidents at Guam’s International Airport in 1995; and $8.7 million against Imperial Sugar in connection with an explosion at the company’s plant in Port Wentworth, Georgia, in February 2008.8 More recently, OSHA fined the producers of The Walking Dead $12,675 (the maximum allowable for a single citation) in the wake of the death of a stuntman working on an episode of the television show in Georgia in July 2017.9 These fines demonstrate that the agency is serious about trying to protect the environment and workers. However, for some, the question remains whether it is more profitable for a business to gamble on cutting corners on safety and pay the fine if caught than to spend the money ahead of time to make workplaces completely safe. OSHA fines do not really tell the whole story of the penalties for workplace safety issues."
+        }
+      ]
+    },
+    {
+      "question_id": "d12",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "C",
+      "question": "Which workers fall outside the federal workplace safety law's protection?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 98,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": false,
+      "page_hit_at_3": false,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0157:04",
+          "document_id": "bizethics",
+          "page": 157,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.6272,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nThe primary federal law ensuring physical safety on the job is the Occupational Safety and Health Act (OSHA), which was passed in 1970.5 The goal of the law is to ensure that employers provide a workplace environment free of risk to employees’ safety and health, such as mechanical or electrical dangers, toxic chemicals, severe heat or cold, unsanitary conditions, and dangerous equipment. OSHA also refers to the Occupational Safety and Health Administration, which operates as a division of the Department of Labor and oversees enforcement of the law. This act created the National Institute for Occupational Safety and Health (NIOSH), which serves as the research institute for OSHA and enunciates appropriate standards for safety and health on the job.\nEmployer obligations under OSHA include the duty to provide a safe workplace free of serious hazards, to identify and eliminate health and safety hazards (Figure 6.3), to inform employees of hazards present on the"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0211:06",
+          "document_id": "bizethics",
+          "page": 211,
+          "chapter": 7,
+          "section": "Whistleblowing: Risks and Rewards",
+          "score": 0.6048,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Whistleblowing: Risks and Rewards\nUnder many federal laws, an employer cannot retaliate by firing, demoting, or taking any other adverse action against workers who report injuries, concerns, or other protected activity. One of the first laws with a specific whistleblower protection provision was the Occupational Safety and Health Act of 1970. Since passage of that law, Congress has expanded whistleblower authority to protect workers who report violations of more than"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0159:00",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": "Workplace Safety under the Occupational Safety and Health Act",
+          "score": 0.5977,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Workplace Safety under the Occupational Safety and Health Act\nSamsung Guam in the wake of numerous worksite accidents at Guam’s International Airport in 1995; and $8.7 million against Imperial Sugar in connection with an explosion at the company’s plant in Port Wentworth, Georgia, in February 2008.8 More recently, OSHA fined the producers of The Walking Dead $12,675 (the maximum allowable for a single citation) in the wake of the death of a stuntman working on an episode of the television show in Georgia in July 2017.9 These fines demonstrate that the agency is serious about trying to protect the environment and workers. However, for some, the question remains whether it is more profitable for a business to gamble on cutting corners on safety and pay the fine if caught than to spend the money ahead of time to make workplaces completely safe. OSHA fines do not really tell the whole story of the penalties for workplace safety issues."
+        }
+      ]
+    },
+    {
+      "question_id": "d13",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "A",
+      "question": "How many employees must a business have before the main federal law against workplace discrimination based on race, sex, religion, color or national origin applies to it?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 104,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizlaw:p0104:03",
+          "document_id": "bizlaw",
+          "page": 104,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6894,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "jor laws pertaining to equal opportunity are discussed. Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991) The Civil Rights Act provides broad provisions pertaining to citizens’ civil rights. Title VII of the Civil Rights Act deals with discrimination in employment. It bans employers from discriminating against employees in their hiring, firing, and promotion practices on the basis of sex, national origin, color, religion, or race. All employers who are engaged in commercial activity and who employ 15 or more employees for 20 consecutive weeks in a year are covered by the Act. The Act also sets out the two main ways in which discrimination can be proven: disparate"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0159:03",
+          "document_id": "bizethics",
+          "page": 159,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6619,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": " filed during 2017. More than thirty thousand complaints of sexual, gender, racial, or creedal harassment are filed each year, illustrating the frequency of the problem.10 The EEOC enforces Title VII of the Civil Rights Act (CRA) of 1964, which prohibits workplace discrimination including sexual harassment.11 (As discussed elsewhere in the text, the CRA also protects employees from discrimination based on race, gender, religion, and national origin.) According to EEOC guidelines, it is unlawful to sexually harass a person because of that person’s sex, either through explicit offers in exchange for sexual favors (known as quid pro quo) or through actions at a broader more systemic level that "
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizlaw:p0106:01",
+          "document_id": "bizlaw",
+          "page": 106,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6535,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "al harassment. These issues have been used in cases of discrimination based on race and religion as well as sex. Since the 1997 case Oncale v. Sundowner Offshore Services Inc., it has been established that sexual harassment undertaken by a member of one sex against a member of the same sex is actionable under Title VII. In some limited circumstances, employers may also be liable for harassment of employees by non-employees, e.g., customers. The employer is liable if it does nothing to prevent and remedy harassment targeted at one of its employees. The Pregnancy Discrimination Act of 1987 expanded the definition of sex discrimination to include discrimination based on pregnancy, childbirth, o"
+        }
+      ]
+    },
+    {
+      "question_id": "d13",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "B",
+      "question": "How many employees must a business have before the main federal law against workplace discrimination based on race, sex, religion, color or national origin applies to it?",
+      "filter_applied": null,
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 104,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0104:03",
+          "document_id": "bizlaw",
+          "page": 104,
+          "chapter": 9,
+          "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
+          "score": 0.7057,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\nThe Civil Rights Act provides broad provisions pertaining to citizens’ civil rights. Title VII of the Civil Rights Act deals with discrimination in employment. It bans employers from discriminating against employees in their hiring, firing, and promotion practices on the basis of sex, national origin, color, religion, or race. All employers who are engaged in commercial activity and who employ 15 or more employees for 20 consecutive weeks in a year are covered by the Act. The Act also sets out the two main ways in which discrimination can be proven: disparate treatment and disparate impact.\nDisparate treatment means that the employee believes that he or she has been discriminated against on the basis of one of the protected classes set out in the CRA. Proving that the employer engaged in disparate treatment is a three-step process:"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0106:00",
+          "document_id": "bizlaw",
+          "page": 106,
+          "chapter": 9,
+          "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
+          "score": 0.6702,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\nFigure 9.4 Employees are protected against discrimination by employers by a number of laws enacted at both the federal and state level. (Credit: Wokandapix/ pixabay/ License: CC0)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0104:04",
+          "document_id": "bizlaw",
+          "page": 104,
+          "chapter": 9,
+          "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
+          "score": 0.66,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\n1. The employee (plaintiff) is required to demonstrate a prima facie (accepted as correct unless proven otherwise) case of discrimination. 2. The employer (defendant) must show legitimate, non-discriminatory business reasons for undertaking the action."
+        }
+      ]
+    },
+    {
+      "question_id": "d13",
+      "split": "dev",
+      "type": "paraphrase",
+      "strategy": "C",
+      "question": "How many employees must a business have before the main federal law against workplace discrimination based on race, sex, religion, color or national origin applies to it?",
+      "filter_applied": {
+        "document_id": "bizlaw"
+      },
+      "question_has_filter": true,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 104,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0104:03",
+          "document_id": "bizlaw",
+          "page": 104,
+          "chapter": 9,
+          "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
+          "score": 0.7057,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\nThe Civil Rights Act provides broad provisions pertaining to citizens’ civil rights. Title VII of the Civil Rights Act deals with discrimination in employment. It bans employers from discriminating against employees in their hiring, firing, and promotion practices on the basis of sex, national origin, color, religion, or race. All employers who are engaged in commercial activity and who employ 15 or more employees for 20 consecutive weeks in a year are covered by the Act. The Act also sets out the two main ways in which discrimination can be proven: disparate treatment and disparate impact.\nDisparate treatment means that the employee believes that he or she has been discriminated against on the basis of one of the protected classes set out in the CRA. Proving that the employer engaged in disparate treatment is a three-step process:"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0106:00",
+          "document_id": "bizlaw",
+          "page": 106,
+          "chapter": 9,
+          "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
+          "score": 0.6702,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\nFigure 9.4 Employees are protected against discrimination by employers by a number of laws enacted at both the federal and state level. (Credit: Wokandapix/ pixabay/ License: CC0)"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizlaw:p0104:04",
+          "document_id": "bizlaw",
+          "page": 104,
+          "chapter": 9,
+          "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
+          "score": 0.66,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\n1. The employee (plaintiff) is required to demonstrate a prima facie (accepted as correct unless proven otherwise) case of discrimination. 2. The employer (defendant) must show legitimate, non-discriminatory business reasons for undertaking the action."
+        }
+      ]
+    },
+    {
+      "question_id": "d14",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "A",
+      "question": "Even after an injured employee receives workplace-injury compensation, in what situation can they still take the employer to court?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 99,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizlaw:p0099:01",
+          "document_id": "bizlaw",
+          "page": 99,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6861,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "ts are paid accordingly. It is important to note that workers’ compensation is understood to be an exclusive remedy. This term means that workers cannot sue the employer in court for further damages beyond that which is paid out under the compensation claim. An exception is made when the employer intentionally injures the worker, however. Furthermore, workers have the right to sue any third party involved in the cause of the injury to recover additional damages. Case Insight In the case Chad A. Kelley v. Marsha P. Ryan, Administrator, Ohio Bureau of Workers’ Compensation, and Coca-Cola Enterprises, Chad A. Kelley attended a team-building event held by his employer, Coca-Cola, to celebrate th"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizlaw:p0105:00",
+          "document_id": "bizlaw",
+          "page": 105,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6789,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "3. The employee must demonstrate that the reason given by the employer is a mere pretext. A trier of fact, usually a jury, will use the evidence presented to determine whether discrimination did in fact occur. If the jury finds for the employee-plaintiff, damages can be awarded, such as what occurred in the landmark Ann Hopkins case, described in the opening box. If the jury finds for the employer-defendant, no damages are assessed. Damages Permissible Under Title VII of the CRA Up to two years of back pay Compensatory damages Punitive damages Remedial seniority Costs (e.g., attorney fees and court costs) Court orders (e.g., reinstatement) Table 9.4 Disparate impact cases are cases of uninte"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizlaw:p0099:00",
+          "document_id": "bizlaw",
+          "page": 99,
+          "chapter": 9,
+          "section": null,
+          "score": 0.6335,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "against compensation claims. Workers’ compensation insurance covers a range of different injuries, including physical injuries, mental illnesses that can be shown to be employment-related, and stress. Under the terms of the Acts, a Workers’ Compensation Agency is established at the state level to provide judicial and administrative services to help in the resolution of claims for compensation. In the event of a claim, a three-step process is put into place: 1. The worker files a claim with the agency. 2. The agency establishes the legitimacy of the claim. 3. If the injury is determined to be legitimate, compensation benefits are paid accordingly. It is important to note that workers’ compens"
+        }
+      ]
+    },
+    {
+      "question_id": "d14",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "B",
+      "question": "Even after an injured employee receives workplace-injury compensation, in what situation can they still take the employer to court?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 99,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0099:01",
+          "document_id": "bizlaw",
+          "page": 99,
+          "chapter": 9,
+          "section": "Health and Safety > Description Example",
+          "score": 0.7118,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Health and Safety > Description Example\nIt is important to note that workers’ compensation is understood to be an exclusive remedy. This term means that workers cannot sue the employer in court for further damages beyond that which is paid out under the compensation claim. An exception is made when the employer intentionally injures the worker, however. Furthermore, workers have the right to sue any third party involved in the cause of the injury to recover additional damages."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0099:00",
+          "document_id": "bizlaw",
+          "page": 99,
+          "chapter": 9,
+          "section": "Health and Safety > Description Example",
+          "score": 0.6376,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Health and Safety > Description Example\nagainst compensation claims. Workers’ compensation insurance covers a range of different injuries, including physical injuries, mental illnesses that can be shown to be employment-related, and stress.\nUnder the terms of the Acts, a Workers’ Compensation Agency is established at the state level to provide judicial and administrative services to help in the resolution of claims for compensation. In the event of a claim, a three-step process is put into place:\n1. The worker files a claim with the agency. 2. The agency establishes the legitimacy of the claim. 3. If the injury is determined to be legitimate, compensation benefits are paid accordingly."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0199:04",
+          "document_id": "bizethics",
+          "page": 199,
+          "chapter": 7,
+          "section": "Obligations to Customers > Critical Thinking",
+          "score": 0.6092,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Obligations to Customers > Critical Thinking\n• Clearly, no employee should expect to be physically assaulted, but how far should an employee be expected to go in the name of customer service? Is taking verbal taunts expected? Why or why not?\n• Just as every employee should treat customers and clients with respect, so every employer is ethically—and often legally—obligated to safeguard employees on the job. This includes establishing a workplace atmosphere that is safe and secure for workers. If you were the owner of this Pizza Hut franchise, what protections might you put in place for your employees?"
+        }
+      ]
+    },
+    {
+      "question_id": "d14",
+      "split": "dev",
+      "type": "conditional",
+      "strategy": "C",
+      "question": "Even after an injured employee receives workplace-injury compensation, in what situation can they still take the employer to court?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizlaw",
+        "page": 99,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizlaw:p0099:01",
+          "document_id": "bizlaw",
+          "page": 99,
+          "chapter": 9,
+          "section": "Health and Safety > Description Example",
+          "score": 0.7118,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Health and Safety > Description Example\nIt is important to note that workers’ compensation is understood to be an exclusive remedy. This term means that workers cannot sue the employer in court for further damages beyond that which is paid out under the compensation claim. An exception is made when the employer intentionally injures the worker, however. Furthermore, workers have the right to sue any third party involved in the cause of the injury to recover additional damages."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizlaw:p0099:00",
+          "document_id": "bizlaw",
+          "page": 99,
+          "chapter": 9,
+          "section": "Health and Safety > Description Example",
+          "score": 0.6376,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Health and Safety > Description Example\nagainst compensation claims. Workers’ compensation insurance covers a range of different injuries, including physical injuries, mental illnesses that can be shown to be employment-related, and stress.\nUnder the terms of the Acts, a Workers’ Compensation Agency is established at the state level to provide judicial and administrative services to help in the resolution of claims for compensation. In the event of a claim, a three-step process is put into place:\n1. The worker files a claim with the agency. 2. The agency establishes the legitimacy of the claim. 3. If the injury is determined to be legitimate, compensation benefits are paid accordingly."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0199:04",
+          "document_id": "bizethics",
+          "page": 199,
+          "chapter": 7,
+          "section": "Obligations to Customers > Critical Thinking",
+          "score": 0.6092,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Obligations to Customers > Critical Thinking\n• Clearly, no employee should expect to be physically assaulted, but how far should an employee be expected to go in the name of customer service? Is taking verbal taunts expected? Why or why not?\n• Just as every employee should treat customers and clients with respect, so every employer is ethically—and often legally—obligated to safeguard employees on the job. This includes establishing a workplace atmosphere that is safe and secure for workers. If you were the owner of this Pizza Hut franchise, what protections might you put in place for your employees?"
+        }
+      ]
+    },
+    {
+      "question_id": "d15",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "A",
+      "question": "What development in 2012 made most policies forbidding employees from discussing their salaries unenforceable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 209,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 3,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0209:04",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6685,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "id. Moreover, the applicable sections of the 1935 National Labor Relations Act (NLRA) apply to union and non-union employees, so there is no exception made for companies whose employees are non-unionized, meaning the law protects all workers. In 2014, President Barack Obama issued an executive order banning companies that engaged in federal contracting from prohibiting such salary discussions.34 Opening up the discussion of pay acknowledges the growing desire of employees to be well informed and to have the freedom to question or criticize their company. If employees cannot talk about something at work because they think it will make their boss angry, where do they go instead? Social media c"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0209:02",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6544,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "What kind of criticism is fair and ethical, what is legal, and how should a whistleblowing employee be treated? Limiting Pay Secrecy For decades, most U.S. companies enforced pay secrecy, a policy that prohibits employees from disclosing or discussing salaries among themselves. The reason was obvious: Companies did not want to be scrutinized for their salary decisions. They knew that if workers were aware of what each was paid, they would question the inequities that pay secrecy kept hidden from them. Recently, the situation has begun to change. Ten states have enacted new laws banning employers from imposing pay secrecy rules: California, Colorado, Illinois, Louisiana, Maine, Michigan, Minn"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizethics:p0209:03",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": null,
+          "score": 0.6235,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "ules: California, Colorado, Illinois, Louisiana, Maine, Michigan, Minnesota, New Hampshire, New Jersey, and Vermont.32 The real game changer came in 2012, when multiple decisions by the National Labor Relations Board (NLRB) and various federal courts made it clear that most pay secrecy policies are unenforceable and violate federal labor law (National Labor Relations Act, 29 U.S.C. § 157-158).33 Generally speaking, labor law lends employees the right to engage in collective activities, including that of discussing with each other the specifics of their individual employment arrangements, which includes how much they are paid. Moreover, the applicable sections of the 1935 National Labor Relat"
+        }
+      ]
+    },
+    {
+      "question_id": "d15",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "B",
+      "question": "What development in 2012 made most policies forbidding employees from discussing their salaries unenforceable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 209,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 3,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0209:04",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": "Limiting Pay Secrecy",
+          "score": 0.6865,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Limiting Pay Secrecy\nIn 2014, President Barack Obama issued an executive order banning companies that engaged in federal contracting from prohibiting such salary discussions.34\nOpening up the discussion of pay acknowledges the growing desire of employees to be well informed and to have the freedom to question or criticize their company. If employees cannot talk about something at work because they think it will make their boss angry, where do they go instead? Social media can be a likely answer. Protections generally extend to salary discussions on Facebook or Twitter or Instagram; Section 7 of the NRLA protects two or more employees who act together or discuss improving their terms and conditions of employment in person or online, just as it does in other settings."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0209:02",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": "Limiting Pay Secrecy",
+          "score": 0.6603,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Limiting Pay Secrecy\nFor decades, most U.S. companies enforced pay secrecy, a policy that prohibits employees from disclosing or discussing salaries among themselves. The reason was obvious: Companies did not want to be scrutinized for their salary decisions. They knew that if workers were aware of what each was paid, they would question the inequities that pay secrecy kept hidden from them."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0209:03",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": "Limiting Pay Secrecy",
+          "score": 0.6428,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Limiting Pay Secrecy\nRecently, the situation has begun to change. Ten states have enacted new laws banning employers from imposing pay secrecy rules: California, Colorado, Illinois, Louisiana, Maine, Michigan, Minnesota, New Hampshire, New Jersey, and Vermont.32 The real game changer came in 2012, when multiple decisions by the National Labor Relations Board (NLRB) and various federal courts made it clear that most pay secrecy policies are unenforceable and violate federal labor law (National Labor Relations Act, 29 U.S.C. § 157-158).33 Generally speaking, labor law lends employees the right to engage in collective activities, including that of discussing with each other the specifics of their individual employment arrangements, which includes how much they are paid. Moreover, the applicable sections of the 1935 National Labor Relations Act (NLRA) apply to union and non-union employees, so there is no exception made for companies whose employees are non-unionized, meaning the law protects all workers."
+        }
+      ]
+    },
+    {
+      "question_id": "d15",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "C",
+      "question": "What development in 2012 made most policies forbidding employees from discussing their salaries unenforceable?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 209,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": true,
+      "first_hit_rank": 3,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0209:04",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": "Limiting Pay Secrecy",
+          "score": 0.6865,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Limiting Pay Secrecy\nIn 2014, President Barack Obama issued an executive order banning companies that engaged in federal contracting from prohibiting such salary discussions.34\nOpening up the discussion of pay acknowledges the growing desire of employees to be well informed and to have the freedom to question or criticize their company. If employees cannot talk about something at work because they think it will make their boss angry, where do they go instead? Social media can be a likely answer. Protections generally extend to salary discussions on Facebook or Twitter or Instagram; Section 7 of the NRLA protects two or more employees who act together or discuss improving their terms and conditions of employment in person or online, just as it does in other settings."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0209:02",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": "Limiting Pay Secrecy",
+          "score": 0.6603,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Limiting Pay Secrecy\nFor decades, most U.S. companies enforced pay secrecy, a policy that prohibits employees from disclosing or discussing salaries among themselves. The reason was obvious: Companies did not want to be scrutinized for their salary decisions. They knew that if workers were aware of what each was paid, they would question the inequities that pay secrecy kept hidden from them."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0209:03",
+          "document_id": "bizethics",
+          "page": 209,
+          "chapter": 7,
+          "section": "Limiting Pay Secrecy",
+          "score": 0.6428,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Limiting Pay Secrecy\nRecently, the situation has begun to change. Ten states have enacted new laws banning employers from imposing pay secrecy rules: California, Colorado, Illinois, Louisiana, Maine, Michigan, Minnesota, New Hampshire, New Jersey, and Vermont.32 The real game changer came in 2012, when multiple decisions by the National Labor Relations Board (NLRB) and various federal courts made it clear that most pay secrecy policies are unenforceable and violate federal labor law (National Labor Relations Act, 29 U.S.C. § 157-158).33 Generally speaking, labor law lends employees the right to engage in collective activities, including that of discussing with each other the specifics of their individual employment arrangements, which includes how much they are paid. Moreover, the applicable sections of the 1935 National Labor Relations Act (NLRA) apply to union and non-union employees, so there is no exception made for companies whose employees are non-unionized, meaning the law protects all workers."
+        }
+      ]
+    },
+    {
+      "question_id": "d16",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "A",
+      "question": "Which two exceptions weaken the federal law that appears to bar employers from monitoring employees' communications?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 179,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": false,
+      "hit_at_3": false,
+      "first_hit_rank": null,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "fixed:bizethics:p0179:01",
+          "document_id": "bizethics",
+          "page": 179,
+          "chapter": 6,
+          "section": null,
+          "score": 0.7443,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "gulate private employers when it comes to broad workplace privacy issues. However, monitoring is subject to various state rules under both statutory and common law, and sometimes federal and state constitutional provisions as well. The two primary areas of the law related to workplace monitoring are a federal statute called the Electronic Communications Privacy Act of 1986 (ECPA) and various state common law protections against invasion of privacy.50 Although the ECPA may appear to prohibit an employer from monitoring its employees’ oral, wire, and electronic communications, it contains two big exceptions that weaken its protection of employees’ rights. One is the business purpose exception."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "fixed:bizethics:p0180:00",
+          "document_id": "bizethics",
+          "page": 180,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6886,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Although the ECPA and National Labor Relations Act are both federal laws, individual states are free to pass laws that impose greater limitations, and several states have done so. Some require employers to provide employees advance written notice that specifies the types or methods of monitoring to which they will be subjected. Examples of state laws creating some degree of protection for workers include laws in California and Pennsylvania that require consent of both parties before any conversation can be monitored or recorded. Employees can bring common law privacy claims to challenge employer monitoring. (Common laws are those based on prior court decisions rather than on legislatively en"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "fixed:bizethics:p0179:02",
+          "document_id": "bizethics",
+          "page": 179,
+          "chapter": 6,
+          "section": null,
+          "score": 0.6574,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "rotection of employees’ rights. One is the business purpose exception. This allows employers—on the basis of legitimate business purposes—to monitor electronic and oral communications, and employers generally assert a legitimate business purpose to be present. The other widely used exception is the consent exception, which allows employers to monitor employee communications provided employees have given their consent. According to the Society for Human Resource Management, the ECPA definition of electronic communication applies to the electronic transmission of communications but not to their electronic storage. Therefore, courts have distinguished between monitoring electronic communication"
+        }
+      ]
+    },
+    {
+      "question_id": "d16",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "B",
+      "question": "Which two exceptions weaken the federal law that appears to bar employers from monitoring employees' communications?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 179,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0179:02",
+          "document_id": "bizethics",
+          "page": 179,
+          "chapter": 6,
+          "section": "Legal and Ethical Aspects of Electronic Monitoring",
+          "score": 0.7303,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Legal and Ethical Aspects of Electronic Monitoring\nAlthough the ECPA may appear to prohibit an employer from monitoring its employees’ oral, wire, and electronic communications, it contains two big exceptions that weaken its protection of employees’ rights. One is the business purpose exception. This allows employers—on the basis of legitimate business purposes—to monitor electronic and oral communications, and employers generally assert a legitimate business purpose to be present. The other widely used exception is the consent exception, which allows employers to monitor employee communications provided employees have given their consent. According to the Society for Human Resource Management, the ECPA definition of electronic communication applies to the electronic transmission of communications but not to their electronic storage. Therefore, courts have distinguished between monitoring electronic communications such as e-mail during transmission and viewing e-mails in storage."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0180:00",
+          "document_id": "bizethics",
+          "page": 180,
+          "chapter": 6,
+          "section": "Legal and Ethical Aspects of Electronic Monitoring",
+          "score": 0.6855,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Legal and Ethical Aspects of Electronic Monitoring\nAlthough the ECPA and National Labor Relations Act are both federal laws, individual states are free to pass laws that impose greater limitations, and several states have done so. Some require employers to provide employees advance written notice that specifies the types or methods of monitoring to which they will be subjected. Examples of state laws creating some degree of protection for workers include laws in California and Pennsylvania that require consent of both parties before any conversation can be monitored or recorded."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0179:01",
+          "document_id": "bizethics",
+          "page": 179,
+          "chapter": 6,
+          "section": "Legal and Ethical Aspects of Electronic Monitoring",
+          "score": 0.6758,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Legal and Ethical Aspects of Electronic Monitoring\nThe laws and regulations governing electronic monitoring are somewhat indirect and inconsistent. Very few specific federal statutes directly regulate private employers when it comes to broad workplace privacy issues. However, monitoring is subject to various state rules under both statutory and common law, and sometimes federal and state constitutional provisions as well. The two primary areas of the law related to workplace monitoring are a federal statute called the Electronic Communications Privacy Act of 1986 (ECPA) and various state common law protections against invasion of privacy.50"
+        }
+      ]
+    },
+    {
+      "question_id": "d16",
+      "split": "dev",
+      "type": "direct",
+      "strategy": "C",
+      "question": "Which two exceptions weaken the federal law that appears to bar employers from monitoring employees' communications?",
+      "filter_applied": null,
+      "question_has_filter": false,
+      "gold": {
+        "document_id": "bizethics",
+        "page": 179,
+        "alt_valid_pages": []
+      },
+      "hit_at_1": true,
+      "hit_at_3": true,
+      "first_hit_rank": 1,
+      "page_hit_at_1": true,
+      "page_hit_at_3": true,
+      "top3": [
+        {
+          "rank": 1,
+          "chunk_id": "para:bizethics:p0179:02",
+          "document_id": "bizethics",
+          "page": 179,
+          "chapter": 6,
+          "section": "Legal and Ethical Aspects of Electronic Monitoring",
+          "score": 0.7303,
+          "page_match": "gold",
+          "contains_full_quote": true,
+          "in_filter_scope": true,
+          "text": "Legal and Ethical Aspects of Electronic Monitoring\nAlthough the ECPA may appear to prohibit an employer from monitoring its employees’ oral, wire, and electronic communications, it contains two big exceptions that weaken its protection of employees’ rights. One is the business purpose exception. This allows employers—on the basis of legitimate business purposes—to monitor electronic and oral communications, and employers generally assert a legitimate business purpose to be present. The other widely used exception is the consent exception, which allows employers to monitor employee communications provided employees have given their consent. According to the Society for Human Resource Management, the ECPA definition of electronic communication applies to the electronic transmission of communications but not to their electronic storage. Therefore, courts have distinguished between monitoring electronic communications such as e-mail during transmission and viewing e-mails in storage."
+        },
+        {
+          "rank": 2,
+          "chunk_id": "para:bizethics:p0180:00",
+          "document_id": "bizethics",
+          "page": 180,
+          "chapter": 6,
+          "section": "Legal and Ethical Aspects of Electronic Monitoring",
+          "score": 0.6855,
+          "page_match": null,
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Legal and Ethical Aspects of Electronic Monitoring\nAlthough the ECPA and National Labor Relations Act are both federal laws, individual states are free to pass laws that impose greater limitations, and several states have done so. Some require employers to provide employees advance written notice that specifies the types or methods of monitoring to which they will be subjected. Examples of state laws creating some degree of protection for workers include laws in California and Pennsylvania that require consent of both parties before any conversation can be monitored or recorded."
+        },
+        {
+          "rank": 3,
+          "chunk_id": "para:bizethics:p0179:01",
+          "document_id": "bizethics",
+          "page": 179,
+          "chapter": 6,
+          "section": "Legal and Ethical Aspects of Electronic Monitoring",
+          "score": 0.6758,
+          "page_match": "gold",
+          "contains_full_quote": false,
+          "in_filter_scope": true,
+          "text": "Legal and Ethical Aspects of Electronic Monitoring\nThe laws and regulations governing electronic monitoring are somewhat indirect and inconsistent. Very few specific federal statutes directly regulate private employers when it comes to broad workplace privacy issues. However, monitoring is subject to various state rules under both statutory and common law, and sometimes federal and state constitutional provisions as well. The two primary areas of the law related to workplace monitoring are a federal statute called the Electronic Communications Privacy Act of 1986 (ECPA) and various state common law protections against invasion of privacy.50"
+        }
+      ]
+    }
+  ]
+}
