@@ -1,5 +1,5 @@
 {
-  "run_at_utc": "2026-11-14T07:14:49+00:00",
+  "run_at_utc": "2026-11-16T02:42:00+00:00",
   "python": "3.12.6",
   "corpus": {
     "pages": 137,
@@ -17,16 +17,16 @@
     "model": "BAAI/bge-base-en-v1.5",
     "dimensions": 768,
     "device": "cpu",
-    "sentence_transformers": "6.3.0",
+    "sentence_transformers": "6.2.0",
     "torch": "2.15.0",
     "max_seq_length": 512,
     "query_prefix": "Represent this sentence for searching relevant passages: ",
     "document_prefix": "",
     "normalized": true,
     "cost_usd": 0.0,
-    "texts_embedded": 1400,
-    "chars_embedded": 918839,
-    "seconds": 216.25
+    "texts_embedded": 1399,
+    "chars_embedded": 918694,
+    "seconds": 190.86
   },
   "database": {
     "postgresql": "16.16 (Debian 16.16-1.pgdg12+1)",
@@ -50,25 +50,25 @@
       "total_chars": 469514,
       "upserted": 737,
       "deleted_obsolete": 0,
-      "embed_s": 102.94,
-      "store_s": 0.61
+      "embed_s": 95.88,
+      "store_s": 0.58
     },
     "B": {
       "params": {
         "max_size": 1000
       },
-      "chunks": 663,
-      "mean_chars": 678,
-      "median_chars": 731,
+      "chunks": 662,
+      "mean_chars": 679,
+      "median_chars": 732,
       "p10": 289,
       "p90": 988,
       "min": 63,
       "max": 1085,
-      "total_chars": 449325,
-      "upserted": 663,
+      "total_chars": 449180,
+      "upserted": 662,
       "deleted_obsolete": 0,
-      "embed_s": 113.32,
-      "store_s": 0.74
+      "embed_s": 94.98,
+      "store_s": 0.49
     }
   },
   "strategy_C": "reuses B's rows; only adds a metadata filter at search time",
@@ -79,15 +79,15 @@
       "documents": 3
     },
     "B": {
-      "rows": 663,
-      "distinct_chunk_ids": 663,
+      "rows": 662,
+      "distinct_chunk_ids": 662,
       "documents": 3
     }
   },
   "phases": {
-    "read_and_normalize_s": 2.64,
-    "chunking_s": 0.02
+    "read_and_normalize_s": 0.81,
+    "chunking_s": 0.01
   },
-  "total_s": 233.43,
+  "total_s": 206.84,
   "cost_note": "Local model: no API cost (cost_usd=0); the cost is CPU time (see embed_s per strategy)."
 }

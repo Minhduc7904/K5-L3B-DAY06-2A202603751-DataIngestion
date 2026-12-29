@@ -1,23 +1,23 @@
 {
-  "checked_at_utc": "2026-11-14T07:14:49+00:00",
+  "checked_at_utc": "2026-11-16T02:42:00+00:00",
   "method": "snapshot -> full re-ingest (upsert on stable chunk_id) -> snapshot -> compare",
   "before": {
-    "rows": 1400,
-    "distinct_strategy_chunk_id": 1400,
+    "rows": 1399,
+    "distinct_strategy_chunk_id": 1399,
     "per_strategy": {
       "A": 737,
-      "B": 663
+      "B": 662
     },
-    "sha256_of_ids_and_content_hashes": "2fd341b2379b9a0d668cf154143121301aa15a101a1797baf183e3c2677829f5"
+    "sha256_of_ids_and_content_hashes": "e9731a0117f7c64eb233764e292a4c9dfcc5274cd197d95d2837b772d6f89586"
   },
   "after": {
-    "rows": 1400,
-    "distinct_strategy_chunk_id": 1400,
+    "rows": 1399,
+    "distinct_strategy_chunk_id": 1399,
     "per_strategy": {
       "A": 737,
-      "B": 663
+      "B": 662
     },
-    "sha256_of_ids_and_content_hashes": "2fd341b2379b9a0d668cf154143121301aa15a101a1797baf183e3c2677829f5"
+    "sha256_of_ids_and_content_hashes": "e9731a0117f7c64eb233764e292a4c9dfcc5274cd197d95d2837b772d6f89586"
   },
   "reingest_report": {
     "A": {
@@ -26,8 +26,8 @@
       "deleted_obsolete": 0
     },
     "B": {
-      "chunks": 663,
-      "upserted": 663,
+      "chunks": 662,
+      "upserted": 662,
       "deleted_obsolete": 0
     }
   },

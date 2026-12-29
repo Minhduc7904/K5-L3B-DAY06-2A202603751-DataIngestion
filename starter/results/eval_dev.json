@@ -1,6 +1,6 @@
 {
   "split": "dev",
-  "run_at_utc": "2026-11-14T04:53:39+00:00",
+  "run_at_utc": "2026-11-16T02:38:32+00:00",
   "questions": 16,
   "top_k": 3,
   "configs": {
@@ -22,7 +22,7 @@
     "model": "BAAI/bge-base-en-v1.5",
     "dimensions": 768,
     "device": "cpu",
-    "sentence_transformers": "6.3.0",
+    "sentence_transformers": "6.2.0",
     "torch": "2.15.0",
     "max_seq_length": 512,
     "query_prefix": "Represent this sentence for searching relevant passages: ",
@@ -31,7 +31,7 @@
     "cost_usd": 0.0,
     "texts_embedded": 16,
     "chars_embedded": 2735,
-    "seconds": 0.63
+    "seconds": 0.56
   },
   "database": {
     "postgresql": "16.16 (Debian 16.16-1.pgdg12+1)",
@@ -46,12 +46,12 @@
       "documents": 3
     },
     "B": {
-      "rows": 663,
-      "distinct_chunk_ids": 663,
+      "rows": 662,
+      "distinct_chunk_ids": 662,
       "documents": 3
     }
   },
-  "seconds": 2.07,
+  "seconds": 1.74,
   "summary": {
     "A": {
       "dev": {
@@ -1874,12 +1874,12 @@
           "document_id": "bizlaw",
           "page": 80,
           "chapter": 7,
-          "section": "Contract Law 7",
-          "score": 0.6256,
+          "section": "7",
+          "score": 0.6267,
           "page_match": null,
           "contains_full_quote": false,
           "in_filter_scope": true,
-          "text": "Contract Law 7\nCapacity to contract is the next element required for a valid agreement. The law presumes that anyone entering a contract has the legal capacity to do so. Minors are generally excused from contractual responsibility, as are mentally incompetent and drugged or drunk individuals.\nFinally, legality is the last element considered. Parties entering into contracts that involve illegal conduct may not expect judicial relief to have that contract enforced. This theory has also been applied to conduct that would be considered in opposition to public policy."
+          "text": "7\nCapacity to contract is the next element required for a valid agreement. The law presumes that anyone entering a contract has the legal capacity to do so. Minors are generally excused from contractual responsibility, as are mentally incompetent and drugged or drunk individuals.\nFinally, legality is the last element considered. Parties entering into contracts that involve illegal conduct may not expect judicial relief to have that contract enforced. This theory has also been applied to conduct that would be considered in opposition to public policy."
         }
       ]
     },
@@ -1934,12 +1934,12 @@
           "document_id": "bizlaw",
           "page": 80,
           "chapter": 7,
-          "section": "Contract Law 7",
-          "score": 0.6256,
+          "section": "7",
+          "score": 0.6267,
           "page_match": null,
           "contains_full_quote": false,
           "in_filter_scope": true,
-          "text": "Contract Law 7\nCapacity to contract is the next element required for a valid agreement. The law presumes that anyone entering a contract has the legal capacity to do so. Minors are generally excused from contractual responsibility, as are mentally incompetent and drugged or drunk individuals.\nFinally, legality is the last element considered. Parties entering into contracts that involve illegal conduct may not expect judicial relief to have that contract enforced. This theory has also been applied to conduct that would be considered in opposition to public policy."
+          "text": "7\nCapacity to contract is the next element required for a valid agreement. The law presumes that anyone entering a contract has the legal capacity to do so. Minors are generally excused from contractual responsibility, as are mentally incompetent and drugged or drunk individuals.\nFinally, legality is the last element considered. Parties entering into contracts that involve illegal conduct may not expect judicial relief to have that contract enforced. This theory has also been applied to conduct that would be considered in opposition to public policy."
         }
       ]
     },
@@ -2389,11 +2389,11 @@
           "page": 104,
           "chapter": 9,
           "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
-          "score": 0.7057,
+          "score": 0.6708,
           "page_match": "gold",
           "contains_full_quote": true,
           "in_filter_scope": true,
-          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\nThe Civil Rights Act provides broad provisions pertaining to citizens’ civil rights. Title VII of the Civil Rights Act deals with discrimination in employment. It bans employers from discriminating against employees in their hiring, firing, and promotion practices on the basis of sex, national origin, color, religion, or race. All employers who are engaged in commercial activity and who employ 15 or more employees for 20 consecutive weeks in a year are covered by the Act. The Act also sets out the two main ways in which discrimination can be proven: disparate treatment and disparate impact.\nDisparate treatment means that the employee believes that he or she has been discriminated against on the basis of one of the protected classes set out in the CRA. Proving that the employer engaged in disparate treatment is a three-step process:"
+          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\nThe Civil Rights Act provides broad provisions pertaining to citizens’ civil rights. Title VII of the Civil Rights Act deals with discrimination in employment. It bans employers from discriminating against employees in their hiring, firing, and promotion practices on the basis of sex, national origin, color, religion, or race. All employers who are engaged in commercial activity and who employ 15 or more employees for 20 consecutive weeks in a year are covered by the Act. The Act also sets out the two main ways in which discrimination can be proven: disparate treatment and disparate impact.\nDisparate treatment means that the employee believes that he or she has been discriminated against on the basis of one of the protected classes set out in the CRA. Proving that the employer engaged in disparate treatment is a three-step process:\n1. The employee (plaintiff) is required to demonstrate a prima facie (accepted as correct unless proven otherwise) case of discrimination."
         },
         {
           "rank": 2,
@@ -2410,16 +2410,16 @@
         },
         {
           "rank": 3,
-          "chunk_id": "para:bizlaw:p0104:04",
+          "chunk_id": "para:bizlaw:p0104:02",
           "document_id": "bizlaw",
           "page": 104,
           "chapter": 9,
-          "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
-          "score": 0.66,
+          "section": "Laws Governing Equal Opportunity in Employment",
+          "score": 0.6554,
           "page_match": "gold",
           "contains_full_quote": false,
           "in_filter_scope": true,
-          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\n1. The employee (plaintiff) is required to demonstrate a prima facie (accepted as correct unless proven otherwise) case of discrimination. 2. The employer (defendant) must show legitimate, non-discriminatory business reasons for undertaking the action."
+          "text": "Laws Governing Equal Opportunity in Employment\nEmployees are protected in the workplace by a number of laws enacted at both the federal and state levels. Federal laws are usually considered to be the minimum level of protection, and state laws can provide employees with more, but not less, protection. In this section, the major laws pertaining to equal opportunity are discussed."
         }
       ]
     },
@@ -2451,11 +2451,11 @@
           "page": 104,
           "chapter": 9,
           "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
-          "score": 0.7057,
+          "score": 0.6708,
           "page_match": "gold",
           "contains_full_quote": true,
           "in_filter_scope": true,
-          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\nThe Civil Rights Act provides broad provisions pertaining to citizens’ civil rights. Title VII of the Civil Rights Act deals with discrimination in employment. It bans employers from discriminating against employees in their hiring, firing, and promotion practices on the basis of sex, national origin, color, religion, or race. All employers who are engaged in commercial activity and who employ 15 or more employees for 20 consecutive weeks in a year are covered by the Act. The Act also sets out the two main ways in which discrimination can be proven: disparate treatment and disparate impact.\nDisparate treatment means that the employee believes that he or she has been discriminated against on the basis of one of the protected classes set out in the CRA. Proving that the employer engaged in disparate treatment is a three-step process:"
+          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\nThe Civil Rights Act provides broad provisions pertaining to citizens’ civil rights. Title VII of the Civil Rights Act deals with discrimination in employment. It bans employers from discriminating against employees in their hiring, firing, and promotion practices on the basis of sex, national origin, color, religion, or race. All employers who are engaged in commercial activity and who employ 15 or more employees for 20 consecutive weeks in a year are covered by the Act. The Act also sets out the two main ways in which discrimination can be proven: disparate treatment and disparate impact.\nDisparate treatment means that the employee believes that he or she has been discriminated against on the basis of one of the protected classes set out in the CRA. Proving that the employer engaged in disparate treatment is a three-step process:\n1. The employee (plaintiff) is required to demonstrate a prima facie (accepted as correct unless proven otherwise) case of discrimination."
         },
         {
           "rank": 2,
@@ -2472,16 +2472,16 @@
         },
         {
           "rank": 3,
-          "chunk_id": "para:bizlaw:p0104:04",
+          "chunk_id": "para:bizlaw:p0104:02",
           "document_id": "bizlaw",
           "page": 104,
           "chapter": 9,
-          "section": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)",
-          "score": 0.66,
+          "section": "Laws Governing Equal Opportunity in Employment",
+          "score": 0.6554,
           "page_match": "gold",
           "contains_full_quote": false,
           "in_filter_scope": true,
-          "text": "Civil Rights Act of 1964 – Title VII (Amended By the Civil Rights Act of 1991)\n1. The employee (plaintiff) is required to demonstrate a prima facie (accepted as correct unless proven otherwise) case of discrimination. 2. The employer (defendant) must show legitimate, non-discriminatory business reasons for undertaking the action."
+          "text": "Laws Governing Equal Opportunity in Employment\nEmployees are protected in the workplace by a number of laws enacted at both the federal and state levels. Federal laws are usually considered to be the minimum level of protection, and state laws can provide employees with more, but not less, protection. In this section, the major laws pertaining to equal opportunity are discussed."
         }
       ]
     },
